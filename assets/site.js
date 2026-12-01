@@ -58,8 +58,9 @@
       var text = marker.querySelector(".datadate-label");
       if (text) {
         text.textContent = "Data date " + new Intl.DateTimeFormat("en-GB", {
-          day: "2-digit", month: "short", timeZone: "Asia/Jakarta"
-        }).format(now);
+          day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit",
+          hour12: false, timeZone: "Asia/Jakarta"
+        }).format(now).replace(",", "");
       }
       marker.hidden = false;
     }
