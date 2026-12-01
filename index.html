@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk Management and PRA | Training Materials</title>
+<meta name="description" content="Training materials for Risk Management and PRA, PT Petrosea Tbk, 2-3 December 2026.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  /* Apply a saved theme before first paint to avoid a flash. */
+  try {
+    var t = localStorage.getItem("theme");
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<!--
+  HOW TO EDIT THIS PAGE
+  1. Download links: every "PLACEHOLDER_URL_..." in an href is a slot for the
+     direct download URL. Search the file for PLACEHOLDER_URL and replace each.
+     Tip: a relative path to a file inside the same repo (for example
+     "day1/files/Day1_Risk_Management.pdf") forces a true download because of
+     the download attribute. The attribute is ignored for links to other sites.
+  2. Unlock a greyed-out row: on the .row remove "is-disabled" and
+     aria-disabled="true", change the status to "is-open" / "Available",
+     and swap the <span class="btn-off"> for the <a class="btn"> that is
+     commented out inside that row.
+  3. Document numbers (RM-D1-01 and so on) and the Type column are labels.
+     Rename them freely.
+-->
+
+<a class="skip" href="#register">Skip to documents</a>
+
+<!-- Icon sprite: line icons, no emoji, inherit text colour -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-deck" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12"/><path d="M12 16v4M8 20h8"/></symbol>
+  <symbol id="i-schedule" viewBox="0 0 24 24"><path d="M4 3v18M4 6h9M8 12h11M12 18h8"/></symbol>
+  <symbol id="i-register" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><path d="M3 9h18M3 14h18M9 9v11"/></symbol>
+  <symbol id="i-form" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 13l2 2 4-4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="topbar-label">Training materials</span>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch between light and dark theme">
+      <span class="swatch" aria-hidden="true"></span>
+      <span>Theme: <span class="tt-label">Light</span></span>
+    </button>
+  </div>
+</header>
+
+<section class="masthead">
+  <div class="wrap">
+    <div class="masthead-text">
+      <p class="eyebrow">PT Petrosea Tbk &middot; Two-day training</p>
+      <h1>Risk Management and PRA</h1>
+      <p class="lede">Session decks and the Kirana Tower case pack. Each available file downloads directly.</p>
+
+      <dl class="titleblock">
+        <div><dt>Dates</dt><dd>2&ndash;3 December 2026</dd></div>
+        <div><dt>Trainer</dt><dd>Indra Pandu Prasetyo</dd></div>
+        <div><dt>Case study</dt><dd>Kirana Tower</dd></div>
+        <div><dt>Materials</dt><dd data-count>2 of 5 available</dd></div>
+      </dl>
+    </div>
+
+    <figure class="tower" aria-hidden="true">
+      <svg viewBox="0 0 220 300" xmlns="http://www.w3.org/2000/svg" focusable="false">
+        <!-- ground -->
+        <line class="ln draw" pathLength="1" x1="10" y1="280" x2="210" y2="280"/>
+        <!-- built levels (solid) -->
+        <rect class="ln draw" pathLength="1" style="--d:.15s" x="50" y="120" width="90" height="160"/>
+        <path class="ln draw" pathLength="1" style="--d:.35s" d="M50 140h90M50 160h90M50 180h90M50 200h90M50 220h90M50 240h90M50 260h90"/>
+        <!-- levels still to build (dashed) -->
+        <rect class="ln todo" x="50" y="60" width="90" height="60"/>
+        <path class="ln todo" d="M50 80h90M50 100h90"/>
+        <!-- tower crane -->
+        <g class="ln crane">
+          <path class="draw" pathLength="1" style="--d:.5s" d="M30 280V30M38 280V30"/>
+          <polyline class="draw" pathLength="1" style="--d:.6s" points="30,280 38,264 30,248 38,232 30,216 38,200 30,184 38,168 30,152 38,136 30,120 38,104 30,88 38,72 30,56 38,40"/>
+          <path class="draw" pathLength="1" style="--d:.8s" d="M14 30h126M30 30L34 14L38 30M34 14L140 30M34 14L14 30"/>
+          <rect class="draw" pathLength="1" style="--d:.9s" x="14" y="30" width="8" height="8"/>
+          <path class="draw" pathLength="1" style="--d:1s" d="M110 30v50"/>
+          <rect class="draw" pathLength="1" style="--d:1s" x="106" y="80" width="8" height="8"/>
+        </g>
+        <!-- level dimension -->
+        <line class="ln draw" pathLength="1" style="--d:.4s" x1="165" y1="60" x2="165" y2="280"/>
+        <path class="ln draw" pathLength="1" style="--d:.5s" d="M161 60h8M161 80h8M161 100h8M161 120h8M161 140h8M161 160h8M161 180h8M161 200h8M161 220h8M161 240h8M161 260h8M161 280h8"/>
+        <text x="175" y="276">L00</text>
+        <text class="mark" x="175" y="123">L08</text>
+        <text x="175" y="63">L11</text>
+      </svg>
+      <figcaption>Kirana Tower &middot; elevation</figcaption>
+    </figure>
+  </div>
+</section>
+
+<main class="wrap" id="main">
+
+  <!-- Programme bar: the two training days as a schedule strip -->
+  <section class="program" aria-labelledby="program-h" data-start="2026-12-02" data-end="2026-12-04">
+    <div class="section-head">
+      <h2 id="program-h">Programme</h2>
+      <span class="meta">Asia/Jakarta, UTC+07:00</span>
+    </div>
+    <div class="axis" aria-hidden="true">
+      <span>Wed 02 Dec</span>
+      <span>Thu 03 Dec</span>
+    </div>
+    <div class="track">
+      <a class="bar bar--on" href="#d1-01">Day 1<span class="bar-note">&middot; Available</span></a>
+      <div class="bar bar--off" aria-disabled="true">Day 2<span class="bar-note">&middot; Not yet released</span></div>
+      <div class="datadate" hidden><span class="datadate-label">Data date</span></div>
+    </div>
+  </section>
+
+  <div id="register">
+
+    <!-- Group 1: training decks -->
+    <section class="register-group register" aria-labelledby="g1-h">
+      <div class="section-head">
+        <h2 id="g1-h">Training decks</h2>
+        <span class="meta">2 documents</span>
+      </div>
+      <div class="col-head" aria-hidden="true">
+        <span>Doc no.</span><span>Title</span><span>Type</span><span>Status</span><span>File</span>
+      </div>
+
+      <div class="row" id="d1-01">
+        <span class="doc-no">RM-D1-01</span>
+        <div class="doc-title">
+          <h3>Day-1 Risk Management</h3>
+          <p>Session deck, 2 December</p>
+        </div>
+        <span class="doc-type"><svg class="ico" aria-hidden="true"><use href="#i-deck"/></svg>Deck</span>
+        <span class="doc-status is-open"><i class="dot" aria-hidden="true"></i>Available</span>
+        <span class="action">
+          <a class="btn" href="PLACEHOLDER_URL_DAY1_RISK_MANAGEMENT" download>
+            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download<span class="sr-only">: Day-1 Risk Management</span>
+          </a>
+        </span>
+      </div>
+
+      <div class="row is-disabled" id="d2-01" aria-disabled="true">
+        <span class="doc-no">RM-D2-01</span>
+        <div class="doc-title">
+          <h3>Day-2 Risk Management</h3>
+          <p>Session deck, 3 December</p>
+        </div>
+        <span class="doc-type"><svg class="ico" aria-hidden="true"><use href="#i-deck"/></svg>Deck</span>
+        <span class="doc-status"><i class="dot" aria-hidden="true"></i>Not yet released</span>
+        <span class="action">
+          <span class="btn-off"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>Not available</span>
+          <!-- WHEN RELEASED, replace the span above with:
+          <a class="btn" href="PLACEHOLDER_URL_DAY2_RISK_MANAGEMENT" download>
+            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download<span class="sr-only">: Day-2 Risk Management</span>
+          </a>
+          -->
+        </span>
+      </div>
+    </section>
+
+    <!-- Group 2: Kirana Tower case pack -->
+    <section class="register-group register" aria-labelledby="g2-h">
+      <div class="section-head">
+        <h2 id="g2-h">Kirana Tower case pack</h2>
+        <span class="meta">3 documents</span>
+      </div>
+      <div class="col-head" aria-hidden="true">
+        <span>Doc no.</span><span>Title</span><span>Type</span><span>Status</span><span>File</span>
+      </div>
+
+      <div class="row" id="kt-01">
+        <span class="doc-no">KT-SCH-01</span>
+        <div class="doc-title">
+          <h3>Kirana Tower Schedule</h3>
+          <p>Programme used in the case study</p>
+        </div>
+        <span class="doc-type"><svg class="ico" aria-hidden="true"><use href="#i-schedule"/></svg>Schedule</span>
+        <span class="doc-status is-open"><i class="dot" aria-hidden="true"></i>Available</span>
+        <span class="action">
+          <a class="btn" href="PLACEHOLDER_URL_KIRANA_TOWER_SCHEDULE" download>
+            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download<span class="sr-only">: Kirana Tower Schedule</span>
+          </a>
+        </span>
+      </div>
+
+      <div class="row is-disabled" id="kt-02" aria-disabled="true">
+        <span class="doc-no">KT-RR-01</span>
+        <div class="doc-title">
+          <h3>Kirana Tower Risk Registers</h3>
+          <p>Registers for the case study</p>
+        </div>
+        <span class="doc-type"><svg class="ico" aria-hidden="true"><use href="#i-register"/></svg>Register</span>
+        <span class="doc-status"><i class="dot" aria-hidden="true"></i>Not yet released</span>
+        <span class="action">
+          <span class="btn-off"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>Not available</span>
+          <!-- WHEN RELEASED, replace the span above with:
+          <a class="btn" href="PLACEHOLDER_URL_KIRANA_TOWER_RISK_REGISTERS" download>
+            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download<span class="sr-only">: Kirana Tower Risk Registers</span>
+          </a>
+          -->
+        </span>
+      </div>
+
+      <div class="row is-disabled" id="kt-03" aria-disabled="true">
+        <span class="doc-no">KT-FRM-01</span>
+        <div class="doc-title">
+          <h3>Kirana Risk Form</h3>
+          <p>Form used in the case study exercises</p>
+        </div>
+        <span class="doc-type"><svg class="ico" aria-hidden="true"><use href="#i-form"/></svg>Form</span>
+        <span class="doc-status"><i class="dot" aria-hidden="true"></i>Not yet released</span>
+        <span class="action">
+          <span class="btn-off"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>Not available</span>
+          <!-- WHEN RELEASED, replace the span above with:
+          <a class="btn" href="PLACEHOLDER_URL_KIRANA_RISK_FORM" download>
+            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download<span class="sr-only">: Kirana Risk Form</span>
+          </a>
+          -->
+        </span>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>Risk Management and PRA &middot; PT Petrosea Tbk</span>
+    <span>2&ndash;3 December 2026 &middot; Trainer: Indra Pandu Prasetyo</span>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
