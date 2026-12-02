@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kirana Tower 3D build-up</title>
+<!-- Built by steps/L11_3d-animation/src/build.py from release/v1.0/KRN-OFB.xer. Do not edit by hand. Works offline: no external files. -->
+<style>
+:root{--ink:#1c2530;--mute:#5d6875;--line:#dde3ea;--bg:#eef2f6;--card:#fff;--acc:#0079A4;--crit:#D7263D;--risk:#E8AB00}
+*{box-sizing:border-box}
+html{font-size:clamp(13px,0.82vw,17px)}
+body{margin:0;height:100vh;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,Arial,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto 31vh}
+header{display:flex;align-items:baseline;gap:18px;padding:8px 16px;background:#05232E;color:#fff}
+header h1{font-size:1.35rem;margin:0;font-weight:600}header p{margin:0;color:#BFE3F0;font-size:.95rem}
+#mid{display:grid;grid-template-columns:minmax(0,1fr) 25rem;min-height:0}
+#view{position:relative;min-width:0;min-height:0;overflow:hidden}
+#c3{position:absolute;inset:0;width:100%;height:100%;cursor:grab;display:block}
+#c3:active{cursor:grabbing}
+#cgl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#side{overflow:auto;padding:10px 12px;border-left:1px solid var(--line);background:#F7F9FB;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.card h3{margin:0 0 4px;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);font-weight:600}
+#date{font-size:2.1rem;font-weight:700;line-height:1.1}#dsub{color:var(--mute);font-size:.9rem}
+.pbar{height:12px;background:#E3E8EE;border-radius:6px;overflow:hidden;margin:4px 0}.pbar i{display:block;height:100%;background:var(--acc)}
+#pct{font-size:1.5rem;font-weight:700}
+ul.acts{list-style:none;margin:0;padding:0}ul.acts li{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:.9rem;line-height:1.25}
+ul.acts svg{flex:none;width:18px;height:18px}
+.chip{flex:none;width:6px;align-self:stretch;border-radius:2px}
+.code{font-weight:600;flex:none}.nm{flex:1;min-width:0}.pc{flex:none;color:var(--mute);font-variant-numeric:tabular-nums}
+.crit .code{color:var(--crit)}
+.empty{color:var(--mute);font-style:italic;font-size:.9rem}
+#risk{border:2px solid var(--risk);background:#FFF8E1;display:none}
+#risk .rh{display:flex;gap:6px;align-items:center;font-weight:700}#risk svg,.ms svg{width:18px;height:18px;flex:none}#risk p{margin:3px 0;font-size:.9rem}
+.ms{display:grid;grid-template-columns:1.2rem 1fr auto;gap:4px;font-size:.88rem;padding:1px 0}.ms.done{color:var(--ink)}.ms.todo{color:var(--mute)}
+#ctrl{display:flex;align-items:center;gap:8px;padding:6px 12px;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);flex-wrap:wrap}
+#ctrl button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:2.4rem;height:2.2rem;border:1px solid #c6d0da;background:#fff;border-radius:5px;cursor:pointer;font:inherit;color:var(--ink)}
+#ctrl button:hover{background:#EEF6FA}#ctrl button svg{width:18px;height:18px}
+#play{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important;min-width:5.5rem!important}
+#slider{flex:1;min-width:200px;accent-color:var(--acc)}
+#ctrl label{display:inline-flex;align-items:center;gap:4px;font-size:.9rem;white-space:nowrap;cursor:pointer}
+#ctrl select{height:2.2rem;font:inherit}
+#gwrap{position:relative;min-height:0;background:#fff}#gantt{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+.ovl{position:absolute;left:50%;transform:translateX(-50%);background:rgba(5,35,46,.9);color:#fff;border-radius:8px;padding:10px 22px;text-align:center;pointer-events:none}
+#toast{top:14px;display:none;font-size:1.15rem}#toast b{color:#FFD54F}
+#cover{top:50%;transform:translate(-50%,-50%);padding:22px 34px;pointer-events:auto}
+#cover h2{margin:0 0 6px;font-size:1.7rem}#cover p{margin:4px 0;font-size:1.05rem;color:#D6EEF7}
+#cover button{margin-top:10px;font:inherit;font-size:1.05rem;padding:8px 22px;border:0;border-radius:6px;background:#0094C8;color:#fff;cursor:pointer}
+#endc{top:50%;transform:translate(-50%,-50%);display:none;pointer-events:auto;padding:22px 34px}
+#endc h2{margin:0 0 6px;font-size:1.6rem}#endc p{margin:4px 0;font-size:1.15rem;color:#FFE082}
+#endc button{margin-top:10px;font:inherit;padding:6px 18px;border:0;border-radius:6px;background:#0094C8;color:#fff;cursor:pointer}
+#legend{position:absolute;left:10px;bottom:8px;background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-size:.78rem;display:grid;grid-template-columns:repeat(4,auto);gap:2px 10px}
+#legend span{display:inline-flex;align-items:center;gap:4px}#legend i{width:11px;height:11px;border-radius:2px;display:inline-block}
+#note{position:absolute;right:10px;bottom:8px;font-size:.75rem;color:#4a5866;background:rgba(255,255,255,.8);padding:2px 6px;border-radius:4px}
+@media (max-width:900px){#mid{grid-template-columns:1fr}#side{display:none}}
+</style></head><body>
+<header><h1>Kirana Tower (KRN-OFB): build-up on the P6 schedule</h1>
+<p>Fictional case. Sangara, Kalimantan. 3-storey podium and 9-storey tower, 1 basement, about 40,000 m² GFA.</p></header>
+<div id="mid">
+ <div id="view"><canvas id="cgl"></canvas><canvas id="c3"></canvas>
+  <div id="toast" class="ovl"></div>
+  <div id="legend"></div>
+  <div id="note">Massing is illustrative. Drag to turn, scroll to zoom, double-click to reset.</div>
+  <div id="cover" class="ovl"><h2>Kirana Tower, built on its schedule</h2>
+   <p>NTP 04-Jan-27 to building handover 11-Feb-29, about 25 months</p>
+   <p>Every element appears inside its activity dates in the P6 schedule</p>
+   <button id="start">Play</button></div>
+  <div id="endc" class="ovl"><h2>Handover 11-Feb-29, 25 months after NTP</h2>
+   <p>Day 2: which risks could move this date?</p><button id="replay">Watch again</button></div>
+ </div>
+ <aside id="side">
+  <div class="card"><h3>Data date</h3><div id="date"></div><div id="dsub"></div></div>
+  <div class="card"><h3>Planned progress</h3><div id="pct"></div><div class="pbar"><i id="pfill"></i></div><div class="empty" style="font-style:normal;font-size:.8rem">Share of planned activity duration done by the data date, 51 activities. <span id="tel"></span></div></div>
+  <div id="risk" class="card"></div>
+  <div class="card"><h3>Critical path now</h3><ul class="acts" id="critl"></ul></div>
+  <div class="card"><h3>Also in progress</h3><ul class="acts" id="actl"></ul></div>
+  <div class="card"><h3>Milestones</h3><div id="msl"></div></div>
+ </aside>
+</div>
+<div id="ctrl">
+ <button id="b0" title="Back to NTP (Home)"></button>
+ <button id="bprev" title="Previous milestone"></button>
+ <button id="play" title="Play or pause (Space)"></button>
+ <button id="bnext" title="Next milestone"></button>
+ <select id="speed" title="Playback speed"><option value="0.5">0.5x</option><option value="1" selected>1x (3 min)</option><option value="2">2x</option><option value="4">4x</option></select>
+ <input id="slider" type="range" min="0" step="0.25" value="0" aria-label="Data date">
+ <label><input type="checkbox" id="optRisk" checked>Stop at risks</label>
+ <label><input type="checkbox" id="optIn">See inside</label>
+ <label><input type="checkbox" id="optLab" checked>Labels</label>
+ <label><input type="checkbox" id="optRot">Turn</label>
+</div>
+<div id="gwrap"><canvas id="gantt"></canvas></div>
+
+<script id="model">
+const DATA = {"project":"KRN-OFB","title":"Kirana Tower - Regional Headquarters (fictional)","ntp":"2027-01-04","source":"release/v1.0/KRN-OFB.xer (early dates)","acts":[{"code":"M1000","name":"Notice to Proceed","wbs":"MS","wbsName":"Key milestones","type":"TT_Mile","dur":0.0,"tf":0.0,"crit":true,"es":"2027-01-04 08:00","ef":"","s":0,"f":0,"icon":"flag"},{"code":"M1100","name":"Building Permit (PBG) Issued","wbs":"MS","wbsName":"Key milestones","type":"TT_FinMile","dur":0.0,"tf":0.0,"crit":true,"es":"","ef":"2027-06-07 17:00","s":155,"f":155,"icon":"flag"},{"code":"M1200","name":"Structure Topped Out","wbs":"MS","wbsName":"Key milestones","type":"TT_FinMile","dur":0.0,"tf":85.0,"crit":false,"es":"","ef":"2028-04-27 17:00","s":480,"f":480,"icon":"flag"},{"code":"M1400","name":"Permanent Power On","wbs":"MS","wbsName":"Key milestones","type":"TT_FinMile","dur":0.0,"tf":20.0,"crit":false,"es":"","ef":"2028-10-14 17:00","s":650,"f":650,"icon":"flag"},{"code":"M1500","name":"Mechanical Completion","wbs":"MS","wbsName":"Key milestones","type":"TT_FinMile","dur":0.0,"tf":0.0,"crit":true,"es":"","ef":"2028-12-23 17:00","s":720,"f":720,"icon":"flag"},{"code":"M1900","name":"Building Handover","wbs":"MS","wbsName":"Key milestones","type":"TT_FinMile","dur":0.0,"tf":0.0,"crit":true,"es":"","ef":"2029-02-11 17:00","s":770,"f":770,"icon":"flag"},{"code":"E1010","name":"Topographic Survey and Soil Investigation","wbs":"EN.DES","wbsName":"Design","type":"TT_Task","dur":30.0,"tf":30.0,"crit":false,"es":"2027-01-04 08:00","ef":"2027-02-02 17:00","s":0,"f":30,"icon":"design"},{"code":"E1020","name":"Architectural Design (DED)","wbs":"EN.DES","wbsName":"Design","type":"TT_Task","dur":60.0,"tf":0.0,"crit":true,"es":"2027-01-04 08:00","ef":"2027-03-04 17:00","s":0,"f":60,"icon":"design"},{"code":"E1030","name":"Structural, Foundation and Retaining Wall Design","wbs":"EN.DES","wbsName":"Design","type":"TT_Task","dur":50.0,"tf":0.0,"crit":true,"es":"2027-03-05 08:00","ef":"2027-04-23 17:00","s":60,"f":110,"icon":"design"},{"code":"E1040","name":"MEP Design","wbs":"EN.DES","wbsName":"Design","type":"TT_Task","dur":75.0,"tf":25.0,"crit":false,"es":"2027-03-05 08:00","ef":"2027-05-18 17:00","s":60,"f":135,"icon":"design"},{"code":"E1050","name":"Specifications - Lifts, Chillers, MV Switchgear, Curtain Wall","wbs":"EN.DES","wbsName":"Design","type":"TT_Task","dur":25.0,"tf":165.0,"crit":false,"es":"2027-03-05 08:00","ef":"2027-03-29 17:00","s":60,"f":85,"icon":"design"},{"code":"E1060","name":"IFC Drawing Issue","wbs":"EN.DES","wbsName":"Design","type":"TT_Task","dur":25.0,"tf":25.0,"crit":false,"es":"2027-05-19 08:00","ef":"2027-06-12 17:00","s":135,"f":160,"icon":"design"},{"code":"E1210","name":"Environmental and Traffic Impact Approvals","wbs":"EN.PMT","wbsName":"Permits","type":"TT_Task","dur":50.0,"tf":0.0,"crit":true,"es":"2027-03-05 08:00","ef":"2027-04-23 17:00","s":60,"f":110,"icon":"permit"},{"code":"E1220","name":"Building Permit (PBG) Approval incl. High-Rise Expert Review","wbs":"EN.PMT","wbsName":"Permits","type":"TT_Task","dur":45.0,"tf":0.0,"crit":true,"es":"2027-04-24 08:00","ef":"2027-06-07 17:00","s":110,"f":155,"icon":"permit"},{"code":"P2010","name":"RFQ and PO - Lifts and Escalators","wbs":"PR.LLE","wbsName":"Long-lead equipment","type":"TT_Task","dur":40.0,"tf":205.0,"crit":false,"es":"2027-03-30 08:00","ef":"2027-05-08 17:00","s":85,"f":125,"icon":"cart"},{"code":"P2030","name":"RFQ and PO - Chillers and Cooling Towers","wbs":"PR.LLE","wbsName":"Long-lead equipment","type":"TT_Task","dur":35.0,"tf":325.0,"crit":false,"es":"2027-03-30 08:00","ef":"2027-05-03 17:00","s":85,"f":120,"icon":"cart"},{"code":"P2050","name":"RFQ and PO - Gensets and MV Switchgear","wbs":"PR.LLE","wbsName":"Long-lead equipment","type":"TT_Task","dur":35.0,"tf":220.0,"crit":false,"es":"2027-03-30 08:00","ef":"2027-05-03 17:00","s":85,"f":120,"icon":"cart"},{"code":"P2040","name":"Manufacture and Delivery - Chillers (imported)","wbs":"PR.LLE","wbsName":"Long-lead equipment","type":"TT_Task","dur":150.0,"tf":325.0,"crit":false,"es":"2027-05-04 08:00","ef":"2027-09-30 17:00","s":120,"f":270,"icon":"cart"},{"code":"P2060","name":"Manufacture and Delivery - Gensets and MV Switchgear","wbs":"PR.LLE","wbsName":"Long-lead equipment","type":"TT_Task","dur":180.0,"tf":220.0,"crit":false,"es":"2027-05-04 08:00","ef":"2027-10-30 17:00","s":120,"f":300,"icon":"cart"},{"code":"P2020","name":"Manufacture and Delivery - Lifts (imported)","wbs":"PR.LLE","wbsName":"Long-lead equipment","type":"TT_Task","dur":240.0,"tf":205.0,"crit":false,"es":"2027-05-09 08:00","ef":"2028-01-03 17:00","s":125,"f":365,"icon":"cart"},{"code":"P2070","name":"RFQ and PO - Curtain Wall","wbs":"PR.FAC","wbsName":"Curtain wall","type":"TT_Task","dur":40.0,"tf":165.0,"crit":false,"es":"2027-03-30 08:00","ef":"2027-05-08 17:00","s":85,"f":125,"icon":"cart"},{"code":"P2080","name":"Shop Drawings, Mock-Up and Fabrication - Curtain Wall","wbs":"PR.FAC","wbsName":"Curtain wall","type":"TT_Task","dur":120.0,"tf":130.0,"crit":false,"es":"2027-06-13 08:00","ef":"2027-10-10 17:00","s":160,"f":280,"icon":"cart"},{"code":"P2110","name":"Piling and Retaining Wall Subcontract Award","wbs":"PR.SUB","wbsName":"Subcontracts and bulk supply","type":"TT_Task","dur":40.0,"tf":85.0,"crit":false,"es":"2027-02-03 08:00","ef":"2027-03-14 17:00","s":30,"f":70,"icon":"cart"},{"code":"P2120","name":"Rebar, Ready-Mix and Tower Crane Contracts","wbs":"PR.SUB","wbsName":"Subcontracts and bulk supply","type":"TT_Task","dur":40.0,"tf":25.0,"crit":false,"es":"2027-06-13 08:00","ef":"2027-07-22 17:00","s":160,"f":200,"icon":"cart"},{"code":"C3010","name":"Mobilisation, Site Office and Hoarding","wbs":"CN.SIT","wbsName":"Site preparation and mobilisation","type":"TT_Task","dur":30.0,"tf":100.0,"crit":false,"es":"2027-01-04 08:00","ef":"2027-02-02 17:00","s":0,"f":30,"icon":"site"},{"code":"C3020","name":"Site Clearing and Utility Diversion","wbs":"CN.SIT","wbsName":"Site preparation and mobilisation","type":"TT_Task","dur":25.0,"tf":100.0,"crit":false,"es":"2027-02-03 08:00","ef":"2027-02-27 17:00","s":30,"f":55,"icon":"site"},{"code":"C3110","name":"Secant Pile Retaining Wall","wbs":"CN.FDN","wbsName":"Retaining wall, piling and basement","type":"TT_Task","dur":50.0,"tf":20.0,"crit":false,"es":"2027-06-08 08:00","ef":"2027-07-27 17:00","s":155,"f":205,"icon":"pile"},{"code":"C3120","name":"Bored Piling - 240 Piles","wbs":"CN.FDN","wbsName":"Retaining wall, piling and basement","type":"TT_Task","dur":70.0,"tf":0.0,"crit":true,"es":"2027-06-08 08:00","ef":"2027-08-16 17:00","s":155,"f":225,"icon":"pile"},{"code":"C3130","name":"Excavation and Dewatering to Basement","wbs":"CN.FDN","wbsName":"Retaining wall, piling and basement","type":"TT_Task","dur":40.0,"tf":0.0,"crit":true,"es":"2027-08-17 08:00","ef":"2027-09-25 17:00","s":225,"f":265,"icon":"pile"},{"code":"C3140","name":"Raft Foundation and Basement Structure","wbs":"CN.FDN","wbsName":"Retaining wall, piling and basement","type":"TT_Task","dur":50.0,"tf":0.0,"crit":true,"es":"2027-09-26 08:00","ef":"2027-11-14 17:00","s":265,"f":315,"icon":"pile"},{"code":"C3210","name":"Podium Structure - Levels 1-3","wbs":"CN.STR","wbsName":"Superstructure and roof","type":"TT_Task","dur":45.0,"tf":0.0,"crit":true,"es":"2027-11-15 08:00","ef":"2027-12-29 17:00","s":315,"f":360,"icon":"frame"},{"code":"C3220","name":"Tower Structure - Levels 4-7","wbs":"CN.STR","wbsName":"Superstructure and roof","type":"TT_Task","dur":50.0,"tf":0.0,"crit":true,"es":"2027-12-30 08:00","ef":"2028-02-17 17:00","s":360,"f":410,"icon":"frame"},{"code":"C3230","name":"Tower Structure - Levels 8-12 and Roof","wbs":"CN.STR","wbsName":"Superstructure and roof","type":"TT_Task","dur":70.0,"tf":30.0,"crit":false,"es":"2028-02-18 08:00","ef":"2028-04-27 17:00","s":410,"f":480,"icon":"frame"},{"code":"C3310","name":"Roofing and Waterproofing","wbs":"CN.STR","wbsName":"Superstructure and roof","type":"TT_Task","dur":25.0,"tf":85.0,"crit":false,"es":"2028-04-28 08:00","ef":"2028-05-22 17:00","s":480,"f":505,"icon":"frame"},{"code":"C3320","name":"Curtain Wall - Podium and Levels 4-7","wbs":"CN.ARC","wbsName":"Facade, masonry and finishes","type":"TT_Task","dur":90.0,"tf":0.0,"crit":true,"es":"2028-02-18 08:00","ef":"2028-05-17 17:00","s":410,"f":500,"icon":"facade"},{"code":"C3330","name":"Masonry and Plastering - Podium and Levels 4-7","wbs":"CN.ARC","wbsName":"Facade, masonry and finishes","type":"TT_Task","dur":70.0,"tf":20.0,"crit":false,"es":"2028-02-18 08:00","ef":"2028-04-27 17:00","s":410,"f":480,"icon":"facade"},{"code":"C3335","name":"Masonry and Plastering - Levels 8-12","wbs":"CN.ARC","wbsName":"Facade, masonry and finishes","type":"TT_Task","dur":60.0,"tf":50.0,"crit":false,"es":"2028-04-28 08:00","ef":"2028-06-26 17:00","s":480,"f":540,"icon":"facade"},{"code":"C3325","name":"Curtain Wall - Levels 8-12","wbs":"CN.ARC","wbsName":"Facade, masonry and finishes","type":"TT_Task","dur":80.0,"tf":10.0,"crit":false,"es":"2028-05-18 08:00","ef":"2028-08-05 17:00","s":500,"f":580,"icon":"facade"},{"code":"C3460","name":"Interior Finishes - Podium and Levels 4-7","wbs":"CN.ARC","wbsName":"Facade, masonry and finishes","type":"TT_Task","dur":90.0,"tf":0.0,"crit":true,"es":"2028-05-18 08:00","ef":"2028-08-15 17:00","s":500,"f":590,"icon":"facade"},{"code":"C3465","name":"Interior Finishes - Levels 8-12","wbs":"CN.ARC","wbsName":"Facade, masonry and finishes","type":"TT_Task","dur":80.0,"tf":0.0,"crit":true,"es":"2028-08-16 08:00","ef":"2028-11-03 17:00","s":590,"f":670,"icon":"facade"},{"code":"C3420","name":"MEP Rough-In - Podium and Levels 4-7","wbs":"CN.MEP","wbsName":"MEP and lifts","type":"TT_Task","dur":90.0,"tf":20.0,"crit":false,"es":"2028-02-18 08:00","ef":"2028-05-17 17:00","s":410,"f":500,"icon":"mep"},{"code":"C3410","name":"Lift and Escalator Installation","wbs":"CN.MEP","wbsName":"MEP and lifts","type":"TT_Task","dur":100.0,"tf":90.0,"crit":false,"es":"2028-04-28 08:00","ef":"2028-08-05 17:00","s":480,"f":580,"icon":"mep"},{"code":"C3425","name":"MEP Rough-In - Levels 8-12","wbs":"CN.MEP","wbsName":"MEP and lifts","type":"TT_Task","dur":80.0,"tf":20.0,"crit":false,"es":"2028-05-18 08:00","ef":"2028-08-05 17:00","s":500,"f":580,"icon":"mep"},{"code":"C3430","name":"Chiller Plant and Air-Side Installation","wbs":"CN.MEP","wbsName":"MEP and lifts","type":"TT_Task","dur":75.0,"tf":95.0,"crit":false,"es":"2028-05-18 08:00","ef":"2028-07-31 17:00","s":500,"f":575,"icon":"mep"},{"code":"C3440","name":"Gensets and MV Substation Installation","wbs":"CN.MEP","wbsName":"MEP and lifts","type":"TT_Task","dur":50.0,"tf":20.0,"crit":false,"es":"2028-05-18 08:00","ef":"2028-07-06 17:00","s":500,"f":550,"icon":"mep"},{"code":"C3450","name":"Fire Protection System","wbs":"CN.MEP","wbsName":"MEP and lifts","type":"TT_Task","dur":70.0,"tf":20.0,"crit":false,"es":"2028-08-06 08:00","ef":"2028-10-14 17:00","s":580,"f":650,"icon":"mep"},{"code":"C3510","name":"Landscaping, Driveways and External Drainage","wbs":"CN.EXT","wbsName":"External works","type":"TT_Task","dur":60.0,"tf":180.0,"crit":false,"es":"2028-04-28 08:00","ef":"2028-06-26 17:00","s":480,"f":540,"icon":"tree"},{"code":"K4010","name":"PLN 20 kV Power Connection (by Owner)","wbs":"CM","wbsName":"Owner interfaces, commissioning and handover","type":"TT_Task","dur":100.0,"tf":20.0,"crit":false,"es":"2028-07-07 08:00","ef":"2028-10-14 17:00","s":550,"f":650,"icon":"check"},{"code":"K4020","name":"Testing and Commissioning - MEP, Lifts and Fire","wbs":"CM","wbsName":"Owner interfaces, commissioning and handover","type":"TT_Task","dur":50.0,"tf":0.0,"crit":true,"es":"2028-11-04 08:00","ef":"2028-12-23 17:00","s":670,"f":720,"icon":"check"},{"code":"K4030","name":"SLF Inspection and Certificate","wbs":"CM","wbsName":"Owner interfaces, commissioning and handover","type":"TT_Task","dur":30.0,"tf":0.0,"crit":true,"es":"2028-12-24 08:00","ef":"2029-01-22 17:00","s":720,"f":750,"icon":"check"},{"code":"K4040","name":"Punch List and Handover","wbs":"CM","wbsName":"Owner interfaces, commissioning and handover","type":"TT_Task","dur":20.0,"tf":0.0,"crit":true,"es":"2029-01-23 08:00","ef":"2029-02-11 17:00","s":750,"f":770,"icon":"check"}],"preds":[["E1220","M1100","PR_FS"],["C3230","M1200","PR_FS"],["K4010","M1400","PR_FS"],["K4020","M1500","PR_FS"],["C3510","M1500","PR_FS"],["K4040","M1900","PR_FS"],["M1000","E1010","PR_FS"],["M1000","E1020","PR_FS"],["E1010","E1030","PR_FS"],["E1020","E1030","PR_FS"],["E1020","E1040","PR_FS"],["E1020","E1050","PR_FS"],["E1030","E1060","PR_FS"],["E1040","E1060","PR_FS"],["E1020","E1210","PR_FS"],["E1030","E1220","PR_FS"],["E1210","E1220","PR_FS"],["E1050","P2010","PR_FS"],["P2010","P2020","PR_FS"],["E1050","P2030","PR_FS"],["P2030","P2040","PR_FS"],["E1050","P2050","PR_FS"],["P2050","P2060","PR_FS"],["E1050","P2070","PR_FS"],["P2070","P2080","PR_FS"],["E1060","P2080","PR_FS"],["E1010","P2110","PR_FS"],["E1060","P2120","PR_FS"],["M1000","C3010","PR_FS"],["C3010","C3020","PR_FS"],["E1010","C3020","PR_FS"],["C3020","C3110","PR_FS"],["P2110","C3110","PR_FS"],["M1100","C3110","PR_FS"],["C3020","C3120","PR_FS"],["P2110","C3120","PR_FS"],["M1100","C3120","PR_FS"],["C3110","C3130","PR_FS"],["C3120","C3130","PR_FS"],["P2120","C3130","PR_FS"],["C3130","C3140","PR_FS"],["C3140","C3210","PR_FS"],["C3210","C3220","PR_FS"],["C3220","C3230","PR_FS"],["M1200","C3310","PR_FS"],["C3220","C3320","PR_FS"],["P2080","C3320","PR_FS"],["C3230","C3325","PR_FS"],["C3320","C3325","PR_FS"],["C3220","C3330","PR_FS"],["C3230","C3335","PR_FS"],["C3330","C3335","PR_FS"],["C3320","C3460","PR_FS"],["C3330","C3460","PR_FS"],["C3325","C3465","PR_FS"],["C3335","C3465","PR_FS"],["C3310","C3465","PR_FS"],["C3460","C3465","PR_FS"],["C3220","C3420","PR_FS"],["C3230","C3425","PR_FS"],["C3420","C3425","PR_FS"],["P2020","C3410","PR_FS"],["M1200","C3410","PR_FS"],["P2040","C3430","PR_FS"],["C3420","C3430","PR_FS"],["P2060","C3440","PR_FS"],["C3420","C3440","PR_FS"],["C3425","C3450","PR_FS"],["M1200","C3510","PR_FS"],["C3440","K4010","PR_FS"],["C3410","K4020","PR_FS"],["C3430","K4020","PR_FS"],["C3450","K4020","PR_FS"],["C3465","K4020","PR_FS"],["M1400","K4020","PR_FS"],["M1500","K4030","PR_FS"],["K4030","K4040","PR_FS"]],"groups":[{"path":"MS","name":"Key milestones"},{"path":"EN","name":"Engineering and permits"},{"path":"EN.DES","name":"Design"},{"path":"EN.PMT","name":"Permits"},{"path":"PR","name":"Procurement"},{"path":"PR.LLE","name":"Long-lead equipment"},{"path":"PR.FAC","name":"Curtain wall"},{"path":"PR.SUB","name":"Subcontracts and bulk supply"},{"path":"CN","name":"Construction"},{"path":"CN.SIT","name":"Site preparation and mobilisation"},{"path":"CN.FDN","name":"Retaining wall, piling and basement"},{"path":"CN.STR","name":"Superstructure and roof"},{"path":"CN.ARC","name":"Facade, masonry and finishes"},{"path":"CN.MEP","name":"MEP and lifts"},{"path":"CN.EXT","name":"External works"},{"path":"CM","name":"Owner interfaces, commissioning and handover"}],"risks":[{"id":"EX-01","acts":["C3120"],"title":"Ground conditions","text":"No tender borehole at the tower core: the hard layer may lie deeper than 40 m, so core piles get longer and bored piling C3120 runs late.","score":"P3 x I4 = 12","response":"Reduce: two extra boreholes at the core in E1010, test pile before production piling."},{"id":"EX-02","acts":["P2020","C3410"],"title":"Procurement","text":"All lifts and escalators come from one factory abroad in one shipment: a slot change or customs hold delays P2020, so lift installation C3410 and commissioning K4020 slip.","score":"P3 x I3 = 9","response":"Reduce: letter of intent at specification stage, factory inspection at 50%, customs broker early."},{"id":"EX-03","acts":["K4010"],"title":"Owner interface","text":"The Owner's PLN 20 kV connection is on a new feeder with no PLN date: permanent power may come late, so testing, mechanical completion and handover slip.","score":"P3 x I4 = 12","response":"Transfer: notice under the contract to protect extension of time; temporary genset power for testing."}]};
+const MODEL = (function (D) {
+ const A = {}; D.acts.forEach(a => A[a.code] = a);
+ const T_END = Math.max(...D.acts.map(a => a.f));
+ const cl = x => x < 0 ? 0 : x > 1 ? 1 : x;
+ function prog(c, t) { const a = A[c]; return a.f <= a.s ? (t >= a.s ? 1 : 0) : cl((t - a.s) / (a.f - a.s)); }
+ function win(c, a, b, t) { const p = prog(c, t); if (b <= a) return p >= b && t >= A[c].s ? 1 : 0; return cl((p - a) / (b - a)); }
+ function isActive(c, t) { const a = A[c]; return a.f > a.s && t >= a.s && t < a.f; }
+ const ease = x => 1 - Math.pow(1 - x, 3);
+
+ // ---- illustrative massing (metres) ----
+ const POD = { w: 72, d: 52, cx: 0, cz: 0 }, TOW = { w: 50, d: 48, cx: 0, cz: -2 };
+ const PIT = { x0: -37, x1: 37, z0: -27, z1: 27, depth: 5.6 };
+ const CORE = { x: 0, z: -2, w: 12, d: 9 };
+ function lvl(i) {
+  if (i <= 3) return { base: i === 1 ? 0.3 : (i - 1) * 4.5, top: i * 4.5, fp: POD };
+  return { base: 13.5 + (i - 4) * 3.8, top: 13.5 + (i - 3) * 3.8, fp: TOW };
+ }
+ const ROOF = lvl(12).top;
+ function structWin(i) {
+  if (i <= 3) return ['C3210', (i - 1) / 3, i / 3];
+  if (i <= 7) return ['C3220', (i - 4) / 4, (i - 3) / 4];
+  return ['C3230', (i - 8) / 6, (i - 7) / 6];
+ }
+ const facWin = i => i <= 7 ? ['C3320', (i - 1) / 7, i / 7] : ['C3325', (i - 8) / 5, (i - 7) / 5];
+ const masWin = i => i <= 7 ? ['C3330', (i - 1) / 7, i / 7] : ['C3335', (i - 8) / 5, (i - 7) / 5];
+ const mepWin = i => i <= 7 ? ['C3420', (i - 1) / 7, i / 7] : ['C3425', (i - 8) / 5, (i - 7) / 5];
+ const finWin = i => i <= 7 ? ['C3460', (i - 1) / 7, i / 7] : ['C3465', (i - 8) / 5, (i - 7) / 5];
+ const sub = (w, k, n, lo = 0, hi = 1) => { const a = w[1] + (w[2] - w[1]) * (lo + (hi - lo) * k / n), b = w[1] + (w[2] - w[1]) * (lo + (hi - lo) * (k + 1) / n); return [w[0], a, b]; };
+
+ function soilTop(t) { return -PIT.depth * prog('C3130', t); }
+ function topH(t) {
+  let h = 0;
+  for (let i = 1; i <= 12; i++) { const w = structWin(i), p = win(w[0], w[1], w[2], t); if (p > 0) { const L = lvl(i); h = Math.max(h, L.base + (L.top - L.base) * cl(p / 0.55)); } }
+  if (win('C3230', 5 / 6, 1, t) > 0) h = ROOF + 4.5 * win('C3230', 5 / 6, 1, t);
+  return h;
+ }
+
+ const E = [];
+ let nid = 0;
+ function add(o) { o.id = nid++; o.mode = o.mode || 'grow'; o.pass = o.pass || 'above'; o.al = o.al == null ? 1 : o.al; o.layer = o.layer || 1; o.rot = o.rot || 0; E.push(o); return o; }
+ function box(w, extra) { return add(Object.assign({ act: w ? w[0] : null, a: w ? w[1] : 0, b: w ? w[2] : 1 }, extra)); }
+ function rect(x0, x1, z0, z1, y, h) { return { c: [(x0 + x1) / 2, y, (z0 + z1) / 2], s: [x1 - x0, h, z1 - z0] }; }
+ // Split a flat or long box into tiles of about `step` metres, so the painter's sort stays right.
+ // Tiles take turns inside window w (order 'x' sweeps west to east, 'z' north to south); inner side faces are hidden.
+ function tiles(x0, x1, z0, z1, y, h, step, w, extra, order) {
+  const nx = Math.max(1, Math.round((x1 - x0) / step)), nz = Math.max(1, Math.round((z1 - z0) / step)), W = (x1 - x0) / nx, Dd = (z1 - z0) / nz, n = nx * nz;
+  for (let q = 0; q < nx; q++) for (let r = 0; r < nz; r++) {
+   const k = order === 'z' ? r * nx + q : q * nz + r, mask = [];
+   if (q > 0) mask.push('-x'); if (q < nx - 1) mask.push('+x'); if (r > 0) mask.push('-z'); if (r < nz - 1) mask.push('+z');
+   const xa = x0 + q * W, za = z0 + r * Dd;
+   box(w ? sub(w, k, n) : null, Object.assign({ mask, tile: 1 }, extra, rect(xa, xa + W, za, za + Dd, y, h)));
+  }
+ }
+ const COL = {
+  concrete: '#C3C3C3', column: '#A9A9A9', core: '#8F8F8F', glass: '#5DADE2', spandrel: '#34495E', masonry: '#D9C7A7', mep: '#FB8C00',
+  finish: '#81C784', glow: '#FFE082', lift: '#FDD835', fire: '#E53935', chiller: '#4DD0E1', ctower: '#B0BEC5', genset: '#558B2F',
+  substation: '#7E57C2', power: '#8E24AA', pole: '#8D8D8D', earth: '#B08A5E', scrub: '#6B8E3D', grass: '#A5C882', road: '#5A6470',
+  asphalt: '#455A64', landscape: '#8BC34A', tree: '#43A047', trunk: '#795548', hoarding: '#90A4AE', office: '#D7B77A', secant: '#8D6E63',
+  pile: '#6D4C41', soil: '#8B6B4A', raft: '#B5B5B5', crane: '#F9A825', rig: '#EF6C00', excav: '#FFB300', pump: '#1E88E5', gravel: '#BDB6A8',
+  membrane: '#546E7A', drain: '#607D8B', school: '#E8D8B0', neigh: '#D0D4D8', pad: '#BDBDBD'
+ };
+
+ // ---- context (static) ----
+ // ground is built around the plot and the plot around the pit, so the pit is a real hole
+ const PLOT = [-62, 62, -46, 56];
+ const around = (o, i) => [[o[0], o[1], o[2], i[2]], [o[0], o[1], i[3], o[3]], [o[0], i[0], i[2], i[3]], [i[1], o[1], i[2], i[3]]];
+ around([-260, 260, -260, 260], PLOT).forEach(r => box(null, Object.assign({ pass: 'ground', col: COL.grass }, rect(r[0], r[1], r[2], r[3], 0, 0))));
+ box(null, Object.assign({ pass: 'ground', col: COL.road }, rect(-260, 260, 60, 72, 0, 0)));
+ box(null, Object.assign({ pass: 'ground', col: '#C9CDD2' }, rect(-260, 260, 56, 60, 0, 0)));
+ const PITR = [PIT.x0, PIT.x1, PIT.z0, PIT.z1];
+ around(PLOT, PITR).forEach(r => box(null, Object.assign({ pass: 'ground', col: COL.earth }, rect(r[0], r[1], r[2], r[3], 0, 0))));
+ box(null, Object.assign({ col: COL.school, label: 'School (neighbour)', early: 1 }, rect(-100, -72, -30, 22, 0, 8)));
+ box(null, Object.assign({ col: COL.neigh }, rect(74, 100, -36, 30, 0, 12)));
+ box(null, Object.assign({ col: COL.neigh }, rect(-40, 10, -100, -62, 0, 18)));
+ box(null, Object.assign({ col: COL.neigh }, rect(20, 60, -96, -64, 0, 9)));
+
+ // ---- C3020 clearing: scrub fades, bushes go one by one ----
+ around(PLOT, PITR).concat([PITR]).forEach(r => box(null, Object.assign({ pass: 'ground', col: COL.scrub, out: ['C3020', 0, 1] }, rect(r[0], r[1], r[2], r[3], 0, 0))));
+ let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+ for (let k = 0; k < 24; k++) {
+  const x = -58 + rnd() * 116, z = -42 + rnd() * 94, s = 2 + rnd() * 3;
+  box(null, { col: '#5E7F34', c: [x, 0, z], s: [s, 1.2 + rnd() * 1.5, s], out: ['C3020', k / 24, (k + 1) / 24] });
+ }
+ // laydown gravel
+ box(['C3020', 0.6, 1], Object.assign({ pass: 'ground', col: COL.gravel, mode: 'fade', out: ['C3510', 0.4, 0.55], label: 'Laydown', early: 1, lp: [-50, 0, -20] }, rect(-58, -42, -40, 0, 0, 0)));
+
+ // ---- C3010 mobilisation: site office and hoarding ----
+ box(['C3010', 0, 0.15], { col: COL.office, mode: 'drop', c: [-50, 0, 44], s: [12, 2.8, 3.2], out: ['K4040', 0.5, 1], label: 'Site office', early: 1 });
+ box(['C3010', 0.15, 0.3], { col: COL.office, mode: 'drop', c: [-50, 2.8, 44], s: [12, 2.8, 3.2], out: ['K4040', 0.5, 1] });
+ (function () {
+  const segs = [], L = 6, X0 = -62, X1 = 62, Z0 = -46, Z1 = 56;
+  for (let x = 6; x + L <= X1; x += L) segs.push([x + L / 2, Z1, 0]);            // south, east of gate
+  for (let x = -6; x - L >= X0; x -= L) segs.push([x - L / 2, Z1, 0]);           // south, west of gate
+  for (let z = Z1; z - L >= Z0; z -= L) segs.push([X1, z - L / 2, Math.PI / 2]);  // east
+  for (let x = X1; x - L >= X0; x -= L) segs.push([x - L / 2, Z0, 0]);           // north
+  for (let z = Z0; z + L <= Z1; z += L) segs.push([X0, z + L / 2, Math.PI / 2]);  // west
+  segs.forEach((g, k) => box(sub(['C3010', 0.3, 1], k, segs.length), { col: COL.hoarding, c: [g[0], 0, g[1]], s: [L - 0.1, 2.4, 0.3], rot: g[2], out: ['C3510', 0, 0.15] }));
+ })();
+
+ // ---- one column grid for piles, basement, podium and tower ----
+ // [x, z, run]: run 'x' for columns on the north and south faces, 'z' for the east and west faces
+ function perim(fp, nx, nz) { const pts = [];
+  for (let q = 0; q < nx; q++) { const x = fp.cx - fp.w / 2 + 0.8 + q * (fp.w - 1.6) / (nx - 1); pts.push([x, fp.cz - fp.d / 2 + 0.8, 'x'], [x, fp.cz + fp.d / 2 - 0.8, 'x']); }
+  for (let r = 1; r < nz - 1; r++) { const z = fp.cz - fp.d / 2 + 0.8 + r * (fp.d - 1.6) / (nz - 1); pts.push([fp.cx - fp.w / 2 + 0.8, z, 'z'], [fp.cx + fp.w / 2 - 0.8, z, 'z']); }
+  return pts; }
+ // tower columns run from the basement to the roof; podium columns that would sit within 2 m of one are dropped
+ const COLS_TOW = perim(TOW, 5, 5);
+ const COLS_POD = COLS_TOW.concat(perim(POD, 7, 5).filter(p => !COLS_TOW.some(t => Math.hypot(t[0] - p[0], t[1] - p[1]) < 2)));
+
+ // ---- C3110 secant pile wall around the basement ----
+ (function () {
+  const segs = [], S = 3.7;
+  for (let x = PIT.x0; x < PIT.x1 - 0.01; x += S) segs.push([x + S / 2, PIT.z1, 'z', '+z']);
+  for (let z = PIT.z1; z > PIT.z0 + 0.01; z -= S) segs.push([PIT.x1, z - S / 2, 'x', '+x']);
+  for (let x = PIT.x1; x > PIT.x0 + 0.01; x -= S) segs.push([x - S / 2, PIT.z0, 'z', '-z']);
+  for (let z = PIT.z0; z < PIT.z1 - 0.01; z += S) segs.push([PIT.x0, z + S / 2, 'x', '-x']);
+  segs.forEach((g, k) => {
+   const w = ['C3110', k / segs.length, (k + 1) / segs.length];
+   const sz = g[2] === 'z' ? [S, 0, 1] : [1, 0, S];
+   box(w, { col: COL.secant, c: [g[0], 0, g[1]], s: [sz[0], 0.3, sz[2]] });
+   box(w, { col: COL.secant, pass: 'pit', c: [g[0], 0, g[1]], s: [sz[0], 1, sz[2]], mask: [g[3]], moves: [['C3130', 0, 1]],
+    dyn: t => { const st = soilTop(t); return st > -0.01 ? null : { c: [g[0], st, g[1]], s: [sz[0], -st, sz[2]] }; } });
+  });
+ })();
+
+ // ---- C3130 excavation floor ----
+ // pit floor: level with the plot until excavation, then lowered to the basement
+ box(null, { col: COL.earth, pass: 'pit', layer: 0, mode: 'none', c: [0, -0.2, 0], s: [PIT.x1 - PIT.x0, 0.2, PIT.z1 - PIT.z0], moves: [['C3130', 0, 1]],
+  dyn: t => ({ c: [0, soilTop(t) - 0.2, 0] }) });
+
+ // ---- C3120 bored piles (240) and rig ----
+ // piles sit in groups under the load: 84 under the core, 6 under each tower column, 4 under each podium-only column
+ const PILES = []; (function () {
+  for (let r = 0; r < 7; r++) for (let q = 0; q < 12; q++) { const c = r % 2 ? 11 - q : q; PILES.push([CORE.x - 6.5 + c * 13 / 11, CORE.z - 4.75 + r * 9.5 / 6]); }
+  const left = COLS_POD.map((p, i) => ({ p, tow: i < COLS_TOW.length })), seq = []; let at = [CORE.x, CORE.z];
+  while (left.length) { let b = 0; left.forEach((g, i) => { if (Math.hypot(g.p[0] - at[0], g.p[1] - at[1]) < Math.hypot(left[b].p[0] - at[0], left[b].p[1] - at[1])) b = i; }); at = left[b].p; seq.push(left.splice(b, 1)[0]); }
+  seq.forEach(g => {
+   const along = g.p[2] === 'x', long = g.tow ? [-1.2, 0, 1.2] : [-0.6, 0.6], cross = [-0.6, 0.6];
+   cross.forEach(u => long.forEach(v => PILES.push(along ? [g.p[0] + v, g.p[1] + u] : [g.p[0] + u, g.p[1] + v])));
+  });
+  PILES.forEach((p, k) => box(['C3120', k / 240, (k + 1) / 240], { col: COL.pile, pass: 'pit', c: [p[0], 0, p[1]], s: [0.7, 0.6, 0.7], out: ['C3140', 0, 0.4], moves: [['C3130', 0, 1]],
+   dyn: t => ({ c: [p[0], soilTop(t), p[1]] }) }));
+ })();
+ function rigPos(t) { const k = Math.min(239, Math.floor(prog('C3120', t) * 240)); return PILES[k]; }
+ const rigSide = p => (p[0] > 0 ? -1 : 1);
+ box(['C3120', 0, 0.01], { col: COL.rig, c: [0, 0, 0], s: [4, 2.2, 5], out: ['C3120', 0.99, 1], moves: [['C3120', 0, 1]], dyn: t => { const p = rigPos(t); return { c: [p[0] + 2.5 * rigSide(p), 0, p[1]] }; } });
+ box(['C3120', 0, 0.01], { col: COL.rig, c: [0, 0, 0], s: [0.8, 20, 0.8], out: ['C3120', 0.99, 1], moves: [['C3120', 0, 1]], dyn: t => { const p = rigPos(t); return { c: [p[0] + 1.2 * rigSide(p), 2.2, p[1]] }; } });
+
+ // ---- excavator and dewatering pumps ----
+ function excPos(t) { const p = prog('C3130', t), lanes = 5, l = Math.min(lanes - 1, Math.floor(p * lanes)), f = p * lanes - l; const x = -30 + 60 * (l % 2 ? 1 - f : f); return [x, -22 + 44 * l / (lanes - 1)]; }
+ box(['C3130', 0, 0.02], { col: COL.excav, pass: 'pit', c: [0, 0, 0], s: [4, 2.6, 6], out: ['C3130', 0.98, 1], moves: [['C3130', 0, 1]], dyn: t => { const p = excPos(t); return { c: [p[0], soilTop(t), p[1]] }; } });
+ box(['C3130', 0, 0.02], { col: COL.excav, pass: 'pit', c: [0, 0, 0], s: [1, 1, 7], out: ['C3130', 0.98, 1], moves: [['C3130', 0, 1]], dyn: t => { const p = excPos(t); return { c: [p[0], soilTop(t) + 2.6, p[1] - 5] }; } });
+ [[-30, -22], [30, -22], [30, 22], [-30, 22]].forEach((p, k) => box(['C3130', k * 0.02, k * 0.02 + 0.03], { col: COL.pump, pass: 'pit', c: [p[0], 0, p[1]], s: [1.6, 1.3, 1.6], out: ['C3140', 0, 0.3], moves: [['C3130', 0, 1]], dyn: t => ({ c: [p[0], soilTop(t), p[1]] }) }));
+
+ // ---- C3140 raft, basement, ground slab ----
+ (function () {
+  const nx = 6, nz = 4, W = (PIT.x1 - PIT.x0) / nx, Dd = (PIT.z1 - PIT.z0) / nz; let k = 0;
+  for (let r = 0; r < nz; r++) for (let q = 0; q < nx; q++, k++) {
+   const x0 = PIT.x0 + q * W, z0 = PIT.z0 + r * Dd;
+   box(sub(['C3140', 0, 0.4], k, nx * nz), Object.assign({ col: COL.raft, pass: 'pit' }, rect(x0, x0 + W, z0, z0 + Dd, -PIT.depth, 0.8)));
+  }
+  tiles(PIT.x0, PIT.x1, PIT.z0, PIT.z1, 0, 0.3, 8, ['C3140', 0.8, 1], { col: COL.concrete }, 'z');
+  COLS_POD.forEach((p, i) => box(sub(['C3140', 0.4, 0.8], Math.floor(i * 4 / COLS_POD.length), 4), { col: COL.column, pass: 'pit', c: [p[0], -PIT.depth + 0.8, p[1]], s: [0.9, PIT.depth - 0.8, 0.9] }));
+  box(['C3140', 0.4, 0.8], { col: COL.core, pass: 'pit', c: [CORE.x, -PIT.depth + 0.8, CORE.z], s: [CORE.w, PIT.depth - 0.8, CORE.d] });
+ })();
+
+ // ---- floors L1 to L12 ----
+ for (let i = 1; i <= 12; i++) {
+  const L = lvl(i), fp = L.fp, h = L.top - L.base, sw = structWin(i);
+  const colW = [sw[0], sw[1], sw[1] + 0.55 * (sw[2] - sw[1])], slabW = [sw[0], colW[2], sw[2]];
+  const pts = fp === POD ? COLS_POD : COLS_TOW;
+  pts.forEach(p => box(colW, { col: COL.column, c: [p[0], L.base, p[1]], s: [0.8, h - 0.3, 0.8], lvl: i }));
+  box(colW, { col: COL.core, c: [CORE.x, L.base, CORE.z], s: [CORE.w, h - 0.3, CORE.d], lvl: i });
+  const fx0 = fp.cx - fp.w / 2, fx1 = fp.cx + fp.w / 2, fz0 = fp.cz - fp.d / 2, fz1 = fp.cz + fp.d / 2;
+  tiles(fx0, fx1, fz0, fz1, L.top - 0.3, 0.3, 8, slabW, { col: COL.concrete, lvl: i }, 'x');
+  // facade glass: S, E, N, W
+  const fw = facWin(i), off = 0.45, gh = h - 0.05;
+  const sides = [
+   [fp.cx, fp.cz + fp.d / 2 + off, fp.w + 2 * off, 0.15],
+   [fp.cx + fp.w / 2 + off, fp.cz, 0.15, fp.d + 2 * off],
+   [fp.cx, fp.cz - fp.d / 2 - off, fp.w + 2 * off, 0.15],
+   [fp.cx - fp.w / 2 - off, fp.cz, 0.15, fp.d + 2 * off]];
+  sides.forEach((g, k) => {
+   const w = sub(fw, k, 4);
+   box(w, { col: COL.glass, al: 0.5, glass: 1, c: [g[0], L.base, g[1]], s: [g[2], gh, g[3]] });
+   box(w, { col: COL.spandrel, al: 0.9, glass: 1, mode: 'fade', c: [g[0], L.top - 0.9, g[1]], s: [g[2] + 0.05, 0.75, g[3] + 0.05] });
+   // mullions every 4.5 m along the side
+   const len = Math.max(g[2], g[3]), nm = Math.round(len / 4.5);
+   for (let j = 0; j <= nm; j++) { const o = -len / 2 + j * len / nm, alongX = g[2] > g[3];
+    box(w, { col: '#4A6274', mullion: 1, c: [g[0] + (alongX ? o : 0), L.base, g[1] + (alongX ? 0 : o)], s: [0.18, gh, 0.18] }); }
+  });
+  // masonry partitions
+  const mw = masWin(i);
+  [[fp.cx, fp.cz - fp.d * 0.27, fp.w * 0.62, 0.3], [fp.cx, fp.cz + fp.d * 0.27, fp.w * 0.62, 0.3], [fp.cx + fp.w * 0.3, fp.cz, 0.3, fp.d * 0.42]]
+   .forEach((g, k) => tiles(g[0] - g[2] / 2, g[0] + g[2] / 2, g[1] - g[3] / 2, g[1] + g[3] / 2, L.base, h - 0.4, 7, sub(mw, k, 3), { col: COL.masonry, inner: 1 }, 'x'));
+  // MEP ducts under the slab
+  const pw = mepWin(i);
+  [fp.cz - 6, fp.cz + 9].forEach((z, k) => tiles(fp.cx - fp.w * 0.4, fp.cx + fp.w * 0.4, z - 0.75, z + 0.75, L.top - 1.15, 0.7, 7, sub(pw, k, 2), { col: COL.mep, inner: 1 }, 'x'));
+  // finishes, laid north to south
+  tiles(fx0 + 1, fx1 - 1, fz0 + 1, fz1 - 1, L.base + 0.02, 0.14, 8, finWin(i), { col: COL.finish, inner: 1 }, 'z');
+  // commissioning: floor lights up
+  box(['K4020', (i - 1) / 12, i / 12], { col: COL.glow, al: 0.3, mode: 'fade', mask: ['+y', '-y'], c: [fp.cx, L.base + 0.2, fp.cz], s: [fp.w - 0.2, h - 0.7, fp.d - 0.2] });
+  // fire sprinkler main
+  box(['C3450', 0.3 + 0.7 * (i - 1) / 12, 0.3 + 0.7 * i / 12], { col: COL.fire, inner: 1, mode: 'slideX', c: [fp.cx, L.top - 0.75, fp.cz + 2], s: [fp.w * 0.7, 0.3, 0.3] });
+ }
+ // roof unit: parapet and core overrun
+ (function () {
+  const w = ['C3230', 5 / 6, 1], fp = TOW;
+  [[fp.cx, fp.cz + fp.d / 2 - 0.2, fp.w, 0.4], [fp.cx + fp.w / 2 - 0.2, fp.cz, 0.4, fp.d], [fp.cx, fp.cz - fp.d / 2 + 0.2, fp.w, 0.4], [fp.cx - fp.w / 2 + 0.2, fp.cz, 0.4, fp.d]]
+   .forEach((g, k) => box(sub(w, k, 4, 0, 0.5), { col: COL.concrete, c: [g[0], ROOF, g[1]], s: [g[2], 1.2, g[3]] }));
+  box(sub(w, 0, 1, 0.5, 1), { col: COL.core, c: [CORE.x, ROOF, CORE.z], s: [CORE.w, 4.5, CORE.d] });
+ })();
+ // ---- C3310 roofing ----
+ tiles(TOW.cx - TOW.w / 2 + 0.5, TOW.cx + TOW.w / 2 - 0.5, TOW.cz - TOW.d / 2 + 0.5, TOW.cz + TOW.d / 2 - 0.5, ROOF + 0.01, 0.12, 8, ['C3310', 0, 0.6], { col: COL.membrane }, 'x');
+ [[-36, -25, -26, 26], [25, 36, -26, 26], [-25, 25, 22, 26]].forEach((r, k) => box(sub(['C3310', 0.6, 1], k, 3), Object.assign({ col: COL.membrane, mode: 'slideX' }, rect(r[0], r[1], r[2], r[3], 13.5 + 0.01, 0.12))));
+
+ // ---- tower crane ----
+ const CR = [-41, 31];
+ const craneH = t => Math.max(topH(t) + 10, 24);
+ const craneMoves = [['C3210', 0, 1], ['C3220', 0, 1], ['C3230', 0, 1]];
+ box(['C3210', 0, 0.04], { col: COL.crane, c: [CR[0], 0, CR[1]], s: [2, 24, 2], out: ['C3310', 0.9, 1], moves: craneMoves, dyn: t => ({ s: [2, craneH(t), 2] }), label: 'Tower crane' });
+ const jibRot = t => 0.3 + 0.9 * topH(t) / ROOF;
+ box(['C3210', 0, 0.04], { col: COL.crane, c: [CR[0], 0, CR[1]], s: [62, 1.2, 1.2], out: ['C3310', 0.9, 1], moves: craneMoves,
+  dyn: t => { const r = jibRot(t); return { c: [CR[0] + Math.cos(r) * 19, craneH(t), CR[1] - Math.sin(r) * 19], rot: -r }; } });
+
+ // ---- deliveries to the laydown ----
+ const crate = (w, x, z, col, out, n) => { for (let k = 0; k < n; k++) box(sub(w, k, n), { col, mode: 'drop', c: [x + k * 4.5 - (n - 1) * 2.25, 0, z], s: [3.6, 2.6, 5], out }); };
+ crate(['P2080', 0.9, 1], -50, -35, COL.glass, ['C3325', 0.8, 1], 3);
+ crate(['P2040', 0.95, 1], -50, -27, COL.chiller, ['C3430', 0, 0.3], 3);
+ crate(['P2060', 0.95, 1], -50, -18, COL.genset, ['C3440', 0.2, 0.5], 2);
+ crate(['P2020', 0.95, 1], -50, -9, COL.lift, ['C3410', 0, 0.3], 2);
+
+ // ---- C3410 lifts ----
+ const LZ = CORE.z + CORE.d / 2 + 1.6;
+ [-1.4, 1.4].forEach(dx => box(['C3410', 0, 0.6], { col: COL.lift, inner: 1, c: [CORE.x + dx, 0.3, LZ], s: [0.25, ROOF - 0.3, 0.25] }));
+ function carY(t) {
+  const p1 = win('C3410', 0.7, 1, t), p2 = prog('K4020', t);
+  if (p1 > 0 && p1 < 1) return 0.3 + (ROOF - 3.2) * (0.5 - 0.5 * Math.cos(p1 * Math.PI * 4));
+  if (p2 > 0 && p2 < 1) return 0.3 + (ROOF - 3.2) * (0.5 - 0.5 * Math.cos(p2 * Math.PI * 6));
+  return 0.3;
+ }
+ box(['C3410', 0.6, 0.7], { col: COL.lift, mode: 'fade', c: [CORE.x, 0.3, LZ], s: [2.4, 2.6, 2.2], moves: [['C3410', 0.7, 1], ['K4020', 0, 1]], dyn: t => ({ c: [CORE.x, carY(t), LZ] }) });
+
+ // ---- C3430 chillers and cooling towers on the roof ----
+ [[-16, -18, 7, 2.6, 3, COL.chiller], [-6, -18, 7, 2.6, 3, COL.chiller], [4, -18, 7, 2.6, 3, COL.chiller], [-12, 12, 5, 4, 5, COL.ctower], [-3, 12, 5, 4, 5, COL.ctower]]
+  .forEach((g, k) => box(sub(['C3430', 0, 1], k, 5), { col: g[5], mode: 'drop', c: [g[0], ROOF + 0.13, g[1]], s: [g[2], g[3], g[4]] }));
+
+ // ---- C3440 gensets and MV substation ----
+ box(['C3440', 0, 0.2], Object.assign({ col: COL.pad, mode: 'slideZ' }, rect(43, 58, -24, -1, 0, 0.3)));
+ [46.5, 51].forEach((x, k) => box(sub(['C3440', 0.2, 0.6], k, 2), { col: COL.genset, mode: 'drop', c: [x, 0.3, -16], s: [3, 2.8, 7] }));
+ box(['C3440', 0.6, 1], { col: COL.substation, mode: 'grow', c: [53.5, 0.3, -6], s: [6, 3.6, 7], label: 'MV substation' });
+
+ // ---- C3450 fire riser ----
+ box(['C3450', 0, 0.3], { col: COL.fire, c: [CORE.x + CORE.w / 2 + 0.8, 0.3, CORE.z + CORE.d / 2 + 0.8], s: [0.6, ROOF - 0.3, 0.6] });
+
+ // ---- C3510 external works ----
+ [[-39, 39, 29, 29.8], [-39, 39, -29.8, -29], [38.2, 39, -29, 29], [-39, -38.2, -29, 29]]
+  .forEach((r, k) => box(sub(['C3510', 0, 0.25], k, 4), Object.assign({ pass: 'ground', col: COL.drain, mode: 'slideX' }, rect(r[0], r[1], r[2], r[3], 0, 0))));
+ box(['C3510', 0.25, 0.45], Object.assign({ pass: 'ground', col: COL.asphalt, mode: 'slideZ' }, rect(-6, 6, 26, 60, 0, 0)));
+ box(['C3510', 0.45, 0.55], Object.assign({ pass: 'ground', col: COL.asphalt, mode: 'slideX' }, rect(-30, 30, 31, 41, 0, 0)));
+ [[-60, -40, 6, 54], [40, 60, 2, 54], [-36, -8, 44, 54], [8, 36, 44, 54], [-60, -40, -44, 4]]
+  .forEach((r, k) => box(sub(['C3510', 0.55, 0.85], k, 5), Object.assign({ pass: 'ground', col: COL.landscape, mode: 'slideZ' }, rect(r[0], r[1], r[2], r[3], 0, 0))));
+ [[-50, 50], [-30, 50], [-16, 49], [16, 49], [30, 50], [50, 48], [50, 30], [50, 14], [-50, 30], [-50, 14]]
+  .forEach((p, k) => { const w = sub(['C3510', 0.85, 1], k, 10); box(w, { col: COL.trunk, c: [p[0], 0, p[1]], s: [0.5, 2.5, 0.5] }); box(w, { col: COL.tree, c: [p[0], 2.5, p[1]], s: [3.2, 3.2, 3.2] }); });
+
+ // ---- K4010 PLN 20 kV connection ----
+ const POLES = [[58, 64], [58, 46], [58, 28], [58, 10], [57, -4]];
+ POLES.forEach((p, k) => box(sub(['K4010', 0, 0.5], k, 5), { col: COL.pole, c: [p[0], 0, p[1]], s: [0.5, 11, 0.5], label: k === 0 ? 'PLN 20 kV line' : null }));
+ POLES.forEach((p, k) => { const q = POLES[k + 1]; const w = sub(['K4010', 0.5, 1], k, 5);
+  add({ kind: 'line', act: w[0], a: w[1], b: w[2], col: COL.power, p0: [p[0], 10.6, p[1]], p1: q ? [q[0], 10.6, q[1]] : [53.5, 3.9, -6], lw: 3 }); });
+
+ // ---- overlays: risks and milestones (2D, drawn while the activity is in progress) ----
+ const RISK_ANCHOR = { 'EX-01|C3120': [0, 2, 0], 'EX-02|P2020': [-50, 4, -9], 'EX-02|C3410': [CORE.x, 22, LZ + 1], 'EX-03|K4010': [58, 12, 24] };
+
+ function geom(e, t) {
+  const pin = e.act ? win(e.act, e.a, e.b, t) : 1; if (pin <= 0) return null;
+  const pout = e.out ? win(e.out[0], e.out[1], e.out[2], t) : 0; if (pout >= 1) return null;
+  let c = e.c ? e.c.slice() : null, s = e.s ? e.s.slice() : null, rot = e.rot, al = e.al, p0 = e.p0, p1 = e.p1;
+  if (e.dyn) { const o = e.dyn(t); if (!o) return null; if (o.c) c = o.c; if (o.s) s = o.s; if (o.rot != null) rot = o.rot; }
+  const p = ease(pin);
+  if (e.kind === 'line') { if (e.mode === 'grow') p1 = [p0[0] + (p1[0] - p0[0]) * p, p0[1] + (p1[1] - p0[1]) * p, p0[2] + (p1[2] - p0[2]) * p]; return { p0, p1, al: al * (1 - pout) }; }
+  switch (e.mode) {
+   case 'grow': s = [s[0], s[1] * p, s[2]]; break;
+   case 'slideX': c = [c[0] - s[0] / 2 * (1 - p), c[1], c[2]]; s = [s[0] * p, s[1], s[2]]; break;
+   case 'slideZ': c = [c[0], c[1], c[2] - s[2] / 2 * (1 - p)]; s = [s[0], s[1], s[2] * p]; break;
+   case 'drop': c = [c[0], c[1] + (1 - p) * 12, c[2]]; break;
+   case 'fade': al = al * p; break;
+  }
+  if (pout > 0) al = al * (1 - pout);
+  if (e.pass !== 'ground' && (s[0] <= 1e-3 || s[1] <= 1e-3 || s[2] <= 1e-3)) return null;
+  if (e.pass === 'ground' && (s[0] <= 1e-3 || s[2] <= 1e-3)) return null;
+  if (al <= 0.003) return null;
+  return { c, s, rot, al };
+ }
+ const tasks = D.acts.filter(a => a.type === 'TT_Task'), totDur = tasks.reduce((x, a) => x + a.dur, 0);
+ function pctComplete(t) { return tasks.reduce((x, a) => x + a.dur * prog(a.code, t), 0) / totDur; }
+ return { A, T_END, prog, win, isActive, E, geom, topH, soilTop, pctComplete, ROOF, PIT, RISK_ANCHOR, CORE, LZ, lvl };
+})(DATA);
+</script>
+
+<script>
+(function () {
+ const D = DATA, M = MODEL, A = M.A, T_END = M.T_END;
+ const NTP = Date.UTC(2027, 0, 4), MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+ const dayDate = d => new Date(NTP + Math.floor(d) * 864e5);
+ const fmt = d => { const x = dayDate(d); return String(x.getUTCDate()).padStart(2, '0') + '-' + MON[x.getUTCMonth()] + '-' + String(x.getUTCFullYear()).slice(2); };
+ const MS = D.acts.filter(a => a.type !== 'TT_Task').sort((a, b) => a.f - b.f);
+ // finish milestones are reached at 17:00 of their date, shown as that date
+ const msDay = a => a.type === 'TT_FinMile' ? a.f - 1 : a.s;
+
+ // ---- trade colours and icons ----
+ const TC = { 'EN.DES': '#7E57C2', 'EN.PMT': '#5C6BC0', 'PR.LLE': '#26A69A', 'PR.FAC': '#26A69A', 'PR.SUB': '#26A69A', 'CN.SIT': '#C8A165', 'CN.FDN': '#8D6E63', 'CN.STR': '#8F8F8F', 'CN.ARC': '#42A5F5', 'CN.MEP': '#FB8C00', 'CN.EXT': '#7CB342', 'CM': '#FFB300', 'MS': '#37474F' };
+ const TCC = { C3330: '#C9AE80', C3335: '#C9AE80', C3460: '#66BB6A', C3465: '#66BB6A', C3410: '#F2C200', C3450: '#E53935', C3430: '#26C6DA', C3440: '#558B2F', K4010: '#8E24AA' };
+ const tcol = a => TCC[a.code] || TC[a.wbs] || '#888';
+ const IP = {
+  design: 'M4 20l4-1L19 8l-3-3L5 16z M14 7l3 3', permit: 'M7 3h7l4 4v14H7z M14 3v4h4 M10 14l2 2 4-4', cart: 'M3 4h2l2.5 11h10L20 8H6.5 M9 19.5h.1 M17 19.5h.1',
+  truck: 'M2 7h11v9H2z M13 10h4l3 3v3h-7z M6 18h.1 M17 18h.1', site: 'M12 3l7 17H5z M8 14h8 M3 20h18', pile: 'M6 3v18 M12 3v18 M18 3v18 M3 21h18',
+  frame: 'M5 21V5h14v16 M5 10h14 M5 15h14 M10 5v16 M14 5v16', facade: 'M4 3h16v18H4z M4 9h16 M4 15h16 M12 3v18', wall: 'M3 5h18v14H3z M3 10h18 M3 15h18 M9 5v5 M15 10v5 M9 15v4',
+  finish: 'M4 20h16 M6 20V10l6-5 6 5v10', mep: 'M3 8h12a4 4 0 0 1 4 4v9 M3 13h8a3 3 0 0 1 3 3v5', lift: 'M6 3h12v18H6z M12 3v18 M8 9l1.5-2 1.5 2 M13 15l1.5 2 1.5-2',
+  fire: 'M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-6 2 1 3 2 3 4', tree: 'M12 21v-6 M12 3a6 6 0 0 1 0 12a6 6 0 0 1 0-12z', power: 'M13 2L5 14h6l-1 8 8-12h-6z',
+  check: 'M12 3a9 9 0 1 0 .01 0z M8 12l3 3 5-6', flag: 'M5 21V4 M5 4h11l-2 4 2 4H5', warn: 'M12 3l10 18H2z M12 10v5 M12 18v.5', chill: 'M12 2v20 M4 7l16 10 M4 17l16-10',
+  play: 'M7 4l13 8-13 8z', pause: 'M7 4h3v16H7z M14 4h3v16h-3z', prev: 'M6 5v14 M19 5l-10 7 10 7z', next: 'M18 5v14 M5 5l10 7-10 7z', home: 'M4 12a8 8 0 1 0 3-6.2 M4 4v5h5'
+ };
+ const ICODE = { E1010: 'design', P2020: 'truck', P2040: 'truck', P2060: 'truck', P2080: 'facade', C3330: 'wall', C3335: 'wall', C3460: 'finish', C3465: 'finish', C3410: 'lift', C3430: 'chill', C3440: 'power', C3450: 'fire', K4010: 'power', K4030: 'permit', K4040: 'flag' };
+ const IW = { 'EN.DES': 'design', 'EN.PMT': 'permit', 'PR.LLE': 'cart', 'PR.FAC': 'cart', 'PR.SUB': 'cart', 'CN.SIT': 'site', 'CN.FDN': 'pile', 'CN.STR': 'frame', 'CN.ARC': 'facade', 'CN.MEP': 'mep', 'CN.EXT': 'tree', 'CM': 'check', 'MS': 'flag' };
+ const icon = a => ICODE[a.code] || IW[a.wbs] || 'check';
+ const svg = (n, col) => `<svg viewBox="0 0 24 24" fill="none" stroke="${col || 'currentColor'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${IP[n]}"/></svg>`;
+ const P2 = {}; Object.keys(IP).forEach(k => P2[k] = new Path2D(IP[k]));
+
+ // ---- state ----
+ const S = { t: 0, playing: false, speed: 1, az: 0.72, el: 0.43, zoom: 1, rotate: false, inside: false, labels: true, stopRisk: true, riskSeen: {}, gScroll: 0, gUser: 0, lastUI: -1 };
+ const $ = id => document.getElementById(id);
+ const c3 = $('c3'), x3 = c3.getContext('2d'), cg = $('gantt'), xg = cg.getContext('2d');
+ let DPR = Math.min(2, window.devicePixelRatio || 1);
+ function fit(cv) { const r = cv.getBoundingClientRect(); const w = Math.max(10, Math.round(r.width * DPR)), h = Math.max(10, Math.round(r.height * DPR)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } return [r.width, r.height]; }
+
+ // ---- 3D camera and projection ----
+ const C = {};
+ function camera(W, H) {
+  const th = M.topH(S.t), ty = 4 + 0.42 * th, d = (142 + th * 0.65) * S.zoom;
+  const ce = Math.cos(S.el), se = Math.sin(S.el), ca = Math.cos(S.az), sa = Math.sin(S.az);
+  C.pos = [d * ce * sa, ty + d * se, d * ce * ca];
+  const tg = [0, ty, 0]; let f = [tg[0] - C.pos[0], tg[1] - C.pos[1], tg[2] - C.pos[2]]; const fl = Math.hypot(...f); f = f.map(v => v / fl);
+  let r = [-f[2], 0, f[0]]; const rl = Math.hypot(...r); r = r.map(v => v / rl);
+  const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+  C.f = f; C.r = r; C.u = u; C.cx = W / 2; C.cy = H / 2; C.focal = H / (2 * Math.tan(19 * Math.PI / 180));
+ }
+ function toCam(p) { const a = p[0] - C.pos[0], b = p[1] - C.pos[1], c = p[2] - C.pos[2]; return [a * C.r[0] + b * C.r[1] + c * C.r[2], a * C.u[0] + b * C.u[1] + c * C.u[2], a * C.f[0] + b * C.f[1] + c * C.f[2]]; }
+ function clipProj(pts) {
+  const cp = pts.map(toCam), N = 0.5, out = [];
+  for (let i = 0; i < cp.length; i++) { const a = cp[i], b = cp[(i + 1) % cp.length], ai = a[2] >= N, bi = b[2] >= N; if (ai) out.push(a); if (ai !== bi) { const k = (N - a[2]) / (b[2] - a[2]); out.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, N]); } }
+  if (out.length < 3) return null; return out.map(q => [C.cx + q[0] * C.focal / q[2], C.cy - q[1] * C.focal / q[2]]);
+ }
+ function proj(p) { const q = toCam(p); if (q[2] < 0.5) return null; return [C.cx + q[0] * C.focal / q[2], C.cy - q[1] * C.focal / q[2], q[2]]; }
+ const LIGHT = (() => { const v = [0.45, 0.8, 0.4], l = Math.hypot(...v); return v.map(x => x / l); })();
+ const RGB = {}; const rgb = h => RGB[h] || (RGB[h] = [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]);
+ const FACES = [
+  [[1, 0, 0], [[1, 0, -1], [1, 0, 1], [1, 1, 1], [1, 1, -1]], '+x'], [[-1, 0, 0], [[-1, 0, 1], [-1, 0, -1], [-1, 1, -1], [-1, 1, 1]], '-x'],
+  [[0, 1, 0], [[-1, 1, -1], [1, 1, -1], [1, 1, 1], [-1, 1, 1]], '+y'], [[0, -1, 0], [[-1, 0, 1], [1, 0, 1], [1, 0, -1], [-1, 0, -1]], '-y'],
+  [[0, 0, 1], [[-1, 0, 1], [1, 0, 1], [1, 1, 1], [-1, 1, 1]], '+z'], [[0, 0, -1], [[1, 0, -1], [-1, 0, -1], [-1, 1, -1], [1, 1, -1]], '-z']];
+ function boxFaces(e, g, list, topOnly) {
+  const cs = Math.cos(g.rot || 0), sn = Math.sin(g.rot || 0), hx = g.s[0] / 2, hz = g.s[2] / 2, y0 = g.c[1], h = g.s[1];
+  const col = rgb(e.col);
+  for (let fi = 0; fi < 6; fi++) {
+   const F = FACES[fi]; if (topOnly && fi !== 2) continue; if (e.mask && e.mask.includes(F[2])) continue;
+   const n = [F[0][0] * cs - F[0][2] * sn, F[0][1], F[0][0] * sn + F[0][2] * cs];
+   const pts = F[1].map(v => { const lx = v[0] * hx, lz = v[2] * hz; return [g.c[0] + lx * cs - lz * sn, y0 + v[1] * h, g.c[2] + lx * sn + lz * cs]; });
+   const mc = [(pts[0][0] + pts[2][0]) / 2, (pts[0][1] + pts[2][1]) / 2, (pts[0][2] + pts[2][2]) / 2];
+   if (!topOnly && (n[0] * (C.pos[0] - mc[0]) + n[1] * (C.pos[1] - mc[1]) + n[2] * (C.pos[2] - mc[2])) <= 0) continue;
+   const pp = clipProj(pts); if (!pp) continue;
+   const k = fi === 3 ? 0.5 : 0.62 + 0.38 * Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
+   list.push({ pp, d: Math.hypot(mc[0] - C.pos[0], mc[1] - C.pos[1], mc[2] - C.pos[2]), r: col[0] * k | 0, g: col[1] * k | 0, b: col[2] * k | 0, al: g.al, layer: e.layer, edge: g.al > 0.8 && !topOnly });
+  }
+ }
+ function drawFaces(list) {
+  for (const f of list) {
+   if (f.line) { x3.strokeStyle = `rgba(${f.r},${f.g},${f.b},${f.al})`; x3.lineWidth = f.lw; x3.beginPath(); x3.moveTo(f.pp[0][0], f.pp[0][1]); x3.lineTo(f.pp[1][0], f.pp[1][1]); x3.stroke(); continue; }
+   x3.beginPath(); x3.moveTo(f.pp[0][0], f.pp[0][1]); for (let i = 1; i < f.pp.length; i++) x3.lineTo(f.pp[i][0], f.pp[i][1]); x3.closePath();
+   x3.fillStyle = `rgba(${f.r},${f.g},${f.b},${f.al})`; x3.fill();
+   if (f.edge) { x3.strokeStyle = `rgba(${f.r * 0.6 | 0},${f.g * 0.6 | 0},${f.b * 0.6 | 0},0.55)`; x3.lineWidth = 0.7; x3.stroke(); }
+  }
+ }
+ const byDepth = (a, b) => (a.layer - b.layer) || (b.d - a.d);
+
+ // ---- WebGL renderer: real depth buffer, so faces always hide each other correctly ----
+ const GL = (function () {
+  const cv = $('cgl'); let gl = null;
+  try { gl = cv.getContext('webgl', { antialias: true, alpha: false }) || cv.getContext('experimental-webgl', { antialias: true, alpha: false }); } catch (e) { gl = null; }
+  if (!gl || new URLSearchParams(location.search).get('gl') === '0') { cv.style.display = 'none'; return null; }
+  const VS = 'attribute vec3 aP;attribute vec3 aN;attribute vec4 aC;uniform vec3 uPos;uniform vec3 uR;uniform vec3 uU;uniform vec3 uF;uniform vec3 uL;uniform vec4 uK;varying vec4 vC;' +
+   'void main(){vec3 d=aP-uPos;float x=dot(d,uR);float y=dot(d,uU);float z=dot(d,uF);gl_Position=vec4(x*uK.x,y*uK.y,z*uK.z+uK.w,z);' +
+   'float s=0.62+0.38*max(0.0,dot(aN,uL));if(aN.y<-0.5)s=0.5;if(dot(aN,aN)<0.01)s=1.0;vC=vec4(aC.rgb*s,aC.a);}';
+  const FS = 'precision mediump float;varying vec4 vC;void main(){gl_FragColor=vC;}';
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+  let pr;
+  try { pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error('link'); }
+  catch (e) { console.warn('WebGL off, using canvas:', e.message); cv.style.display = 'none'; return null; }
+  gl.useProgram(pr);
+  const U = {}; ['uPos', 'uR', 'uU', 'uF', 'uL', 'uK'].forEach(n => U[n] = gl.getUniformLocation(pr, n));
+  const aP = gl.getAttribLocation(pr, 'aP'), aN = gl.getAttribLocation(pr, 'aN'), aC = gl.getAttribLocation(pr, 'aC');
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  [[aP, 3, 0], [aN, 3, 12], [aC, 4, 24]].forEach(a => { gl.enableVertexAttribArray(a[0]); gl.vertexAttribPointer(a[0], a[1], gl.FLOAT, false, 40, a[2]); });
+  return { gl, cv, U, arr: new Float32Array(1 << 22), n: 0 };
+ })();
+ const RGBF = {}; const rgbf = h => RGBF[h] || (RGBF[h] = rgb(h).map(v => v / 255));
+ function vpush(x, y, z, nx, ny, nz, c, a) {
+  if ((GL.n + 1) * 10 > GL.arr.length) { const b = new Float32Array(GL.arr.length * 2); b.set(GL.arr); GL.arr = b; }
+  const A_ = GL.arr, i = GL.n * 10; A_[i] = x; A_[i + 1] = y; A_[i + 2] = z; A_[i + 3] = nx; A_[i + 4] = ny; A_[i + 5] = nz; A_[i + 6] = c[0]; A_[i + 7] = c[1]; A_[i + 8] = c[2]; A_[i + 9] = a; GL.n++;
+ }
+ function boxCorners(g, gy) {
+  const cs = Math.cos(g.rot || 0), sn = Math.sin(g.rot || 0), hx = g.s[0] / 2, hz = g.s[2] / 2, y0 = g.c[1] + gy, h = g.s[1];
+  return (v => [g.c[0] + v[0] * hx * cs - v[2] * hz * sn, y0 + v[1] * h, g.c[2] + v[0] * hx * sn + v[2] * hz * cs]);
+ }
+ function glBox(e, g, gy, topOnly, cull) {
+  const P = boxCorners(g, gy), cs = Math.cos(g.rot || 0), sn = Math.sin(g.rot || 0), c = rgbf(e.col);
+  for (let fi = 0; fi < 6; fi++) {
+   if (topOnly && fi !== 2) continue; if (fi === 3) continue; const F = FACES[fi]; if (e.mask && e.mask.includes(F[2])) continue;
+   const n = [F[0][0] * cs - F[0][2] * sn, F[0][1], F[0][0] * sn + F[0][2] * cs], q = F[1].map(P);
+   if (cull) { const m = [(q[0][0] + q[2][0]) / 2, (q[0][1] + q[2][1]) / 2, (q[0][2] + q[2][2]) / 2]; if (n[0] * (C.pos[0] - m[0]) + n[1] * (C.pos[1] - m[1]) + n[2] * (C.pos[2] - m[2]) <= 0) continue; }
+   [0, 1, 2, 0, 2, 3].forEach(k => vpush(q[k][0], q[k][1], q[k][2], n[0], n[1], n[2], c, g.al));
+  }
+ }
+ const EDGES = [[[-1, 0, -1], [1, 0, -1]], [[1, 0, -1], [1, 0, 1]], [[1, 0, 1], [-1, 0, 1]], [[-1, 0, 1], [-1, 0, -1]], [[-1, 1, -1], [1, 1, -1]], [[1, 1, -1], [1, 1, 1]], [[1, 1, 1], [-1, 1, 1]], [[-1, 1, 1], [-1, 1, -1]],
+  [[-1, 0, -1], [-1, 1, -1]], [[1, 0, -1], [1, 1, -1]], [[1, 0, 1], [1, 1, 1]], [[-1, 0, 1], [-1, 1, 1]]];
+ function glEdges(e, g) { const P = boxCorners(g, 0), c = rgbf(e.col).map(v => v * 0.55); EDGES.forEach(ed => { const a = P(ed[0]), b = P(ed[1]); vpush(a[0], a[1], a[2], 0, 0, 0, c, 0.55); vpush(b[0], b[1], b[2], 0, 0, 0, c, 0.55); }); }
+
+ function renderGL(W, H, labels, lines) {
+  const gl = GL.gl, cv = GL.cv, w = Math.round(W * DPR), h = Math.round(H * DPR);
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  const t = S.t, glassK = S.inside ? 0.12 : 1, opaque = [], trans = [];
+  let gi = 0;
+  for (const e of M.E) {
+   const isG = e.pass === 'ground', gy = isG ? 0.012 * (++gi) : 0;
+   const g = M.geom(e, t); if (!g) continue;
+   if (e.glass) g.al *= glassK;
+   if (e.kind === 'line') { lines.push([e, g]); continue; }
+   if (e.label && S.labels && !(e.early && t >= A.C3210.s)) labels.push([e.label, e.lp || [g.c[0], g.c[1] + g.s[1] + 1.5, g.c[2]]]);
+   (g.al >= 0.99 ? opaque : trans).push([e, g, gy, isG]);
+  }
+  GL.n = 0;
+  for (const o of opaque) glBox(o[0], o[1], o[2], o[3], false);
+  const nO = GL.n;
+  for (const o of opaque) if (!o[3] && !o[0].tile && !o[0].glass && !o[0].mullion) glEdges(o[0], o[1]);
+  // power cables: three conductors, drawn with depth so the building hides them
+  for (const l of lines) { const c = rgbf(l[0].col), a = l[1].p0, b = l[1].p1; [-0.5, 0, 0.5].forEach(o => { vpush(a[0] + o, a[1], a[2], 0, 0, 0, c, l[1].al); vpush(b[0] + o, b[1], b[2], 0, 0, 0, c, l[1].al); }); }
+  lines.length = 0;
+  const nE = GL.n;
+  trans.forEach(o => { const c = o[1].c; o.d = Math.hypot(c[0] - C.pos[0], c[1] + o[1].s[1] / 2 - C.pos[1], c[2] - C.pos[2]); });
+  trans.sort((a, b) => b.d - a.d);
+  for (const o of trans) glBox(o[0], o[1], o[2], o[3], true);
+  const nT = GL.n;
+  gl.viewport(0, 0, w, h); gl.clearColor(0.80, 0.90, 0.96, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+  gl.bufferData(gl.ARRAY_BUFFER, GL.arr.subarray(0, nT * 10), gl.DYNAMIC_DRAW);
+  const N = 1, F = 3000;
+  gl.uniform3fv(GL.U.uPos, C.pos); gl.uniform3fv(GL.U.uR, C.r); gl.uniform3fv(GL.U.uU, C.u); gl.uniform3fv(GL.U.uF, C.f); gl.uniform3fv(GL.U.uL, LIGHT);
+  gl.uniform4f(GL.U.uK, C.focal / (W / 2), C.focal / (H / 2), (F + N) / (F - N), -2 * F * N / (F - N));
+  gl.disable(gl.BLEND); gl.depthMask(true); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1);
+  gl.drawArrays(gl.TRIANGLES, 0, nO);
+  gl.disable(gl.POLYGON_OFFSET_FILL); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  if (nE > nO) gl.drawArrays(gl.LINES, nO, nE - nO);
+  gl.depthMask(false); if (nT > nE) gl.drawArrays(gl.TRIANGLES, nE, nT - nE); gl.depthMask(true);
+ }
+
+ function render3D() {
+  const [W, H] = fit(c3); x3.setTransform(DPR, 0, 0, DPR, 0, 0);
+  camera(W, H);
+  if (GL) {
+   const labels = [], lines = [];
+   renderGL(W, H, labels, lines);
+   x3.clearRect(0, 0, W, H);
+   for (const l of lines) { const a = proj(l[1].p0), b = proj(l[1].p1); if (!a || !b) continue; x3.strokeStyle = l[0].col; x3.globalAlpha = l[1].al; x3.lineWidth = l[0].lw; x3.beginPath(); x3.moveTo(a[0], a[1]); x3.lineTo(b[0], b[1]); x3.stroke(); x3.globalAlpha = 1; }
+   overlays(W, H, labels);
+   return;
+  }
+  const sky = x3.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#BFE0F2'); sky.addColorStop(1, '#F2F8FB'); x3.fillStyle = sky; x3.fillRect(0, 0, W, H);
+  const t = S.t, ground = [], pit = [], above = [], labels = [];
+  const glassK = S.inside ? 0.12 : 1;
+  for (const e of M.E) {
+   const g = M.geom(e, t); if (!g) continue;
+   if (e.glass) g.al *= glassK;
+   if (e.inner && !S.inside) g.al *= 0.85;
+   if (e.kind === 'line') {
+    const a = proj(g.p0), b = proj(g.p1); if (!a || !b) continue; const c = rgb(e.col);
+    above.push({ line: 1, pp: [a, b], d: (a[2] + b[2]) / 2, r: c[0], g: c[1], b: c[2], al: g.al, lw: e.lw, layer: 1 }); continue;
+   }
+   if (e.pass === 'ground') boxFaces(e, g, ground, true);
+   else boxFaces(e, g, e.pass === 'pit' ? pit : above, false);
+   if (e.label && S.labels && !(e.early && t >= A.C3210.s)) labels.push([e.label, e.lp || [g.c[0], g.c[1] + g.s[1] + 1.5, g.c[2]]]);
+  }
+  drawFaces(ground);
+  if (pit.length && M.prog('C3140', t) < 1) {
+   const op = clipProj([[M.PIT.x0, 0, M.PIT.z0], [M.PIT.x1, 0, M.PIT.z0], [M.PIT.x1, 0, M.PIT.z1], [M.PIT.x0, 0, M.PIT.z1]]);
+   if (op) { x3.save(); x3.beginPath(); op.forEach((p, i) => i ? x3.lineTo(p[0], p[1]) : x3.moveTo(p[0], p[1])); x3.closePath(); x3.clip(); pit.sort(byDepth); drawFaces(pit); x3.restore(); }
+  }
+  above.sort(byDepth); drawFaces(above);
+  overlays(W, H, labels);
+ }
+
+ function tag(x, y, text, bg, fg) {
+  x3.font = '600 13px "Segoe UI",Arial'; const w = x3.measureText(text).width + 12;
+  x3.fillStyle = bg; x3.beginPath(); x3.roundRect ? x3.roundRect(x - w / 2, y - 11, w, 22, 4) : x3.rect(x - w / 2, y - 11, w, 22); x3.fill();
+  x3.fillStyle = fg; x3.textAlign = 'center'; x3.textBaseline = 'middle'; x3.fillText(text, x, y + 1);
+ }
+ function iconAt(name, x, y, sz, col, bg) {
+  x3.save(); if (bg) { x3.fillStyle = bg; x3.beginPath(); x3.arc(x, y, sz * 0.75, 0, 7); x3.fill(); }
+  x3.translate(x - sz / 2, y - sz / 2); x3.scale(sz / 24, sz / 24); x3.strokeStyle = col; x3.lineWidth = 2.2; x3.lineCap = 'round'; x3.lineJoin = 'round'; x3.stroke(P2[name]); x3.restore();
+ }
+ function overlays(W, H, labels) {
+  const t = S.t;
+  if (S.labels) {
+   labels.forEach(l => { const p = proj(l[1]); if (p) tag(p[0], p[1], l[0], 'rgba(255,255,255,.85)', '#263238'); });
+   // level tags on the east side
+   for (let i = 1; i <= 12; i++) { const L = M.lvl(i); const ws = i <= 3 ? ['C3210', (i - 1) / 3, i / 3] : i <= 7 ? ['C3220', (i - 4) / 4, (i - 3) / 4] : ['C3230', (i - 8) / 6, (i - 7) / 6];
+    if (M.win(ws[0], ws[1], ws[2], t) >= 1) { const p = proj([L.fp.cx + L.fp.w / 2 + 3.5, (L.base + L.top) / 2, L.fp.cz + L.fp.d / 2]); if (p) tag(p[0] + 14, p[1], 'L' + i, 'rgba(38,50,56,.8)', '#fff'); } }
+   if (M.prog('C3140', t) >= 0.8 && M.prog('C3210', t) < 1) { const p = proj([38, 0.3, 27]); if (p) tag(p[0] + 30, p[1], 'Basement B1 below', 'rgba(38,50,56,.8)', '#fff'); }
+  }
+  // engineering and procurement in progress: bubbles above the plot
+  const off = D.acts.filter(a => (a.wbs.startsWith('EN') || a.wbs.startsWith('PR')) && M.isActive(a.code, t));
+  if (off.length) {
+   const base = proj([0, Math.max(M.topH(t) + 16, 42), 0]);
+   if (base) { const n = off.length, sp = Math.min(118, (W - 80) / n); off.forEach((a, k) => {
+    const x = base[0] + (k - (n - 1) / 2) * sp, y = base[1];
+    iconAt(icon(a), x, y, 22, '#fff', tcol(a)); x3.font = '600 12px "Segoe UI",Arial'; x3.fillStyle = '#263238'; x3.textAlign = 'center'; x3.fillText(a.code, x, y + 27); }); }
+  }
+  // risk flags
+  D.risks.forEach(r => r.acts.forEach(c => {
+   if (!M.isActive(c, t)) return; const an = M.RISK_ANCHOR[r.id + '|' + c]; const p = an && proj(an); if (!p) return;
+   const y = p[1] - 46; x3.strokeStyle = '#E8AB00'; x3.lineWidth = 2; x3.beginPath(); x3.moveTo(p[0], p[1]); x3.lineTo(p[0], y + 14); x3.stroke();
+   iconAt('warn', p[0], y, 26, '#5D4200', '#FFD54F'); tag(p[0], y - 28, r.id + ' on ' + c, '#E8AB00', '#1c1c1c');
+  }));
+  // certificate and handover
+  if (M.prog('K4030', t) > 0) { const p = proj([0, M.ROOF + 10, -2]); if (p) { iconAt('permit', p[0], p[1], 26, '#fff', '#FFB300'); tag(p[0], p[1] - 30, M.prog('K4030', t) < 1 ? 'SLF inspection' : 'SLF certificate issued', '#FFB300', '#1c1c1c'); } }
+  if (M.prog('K4040', t) > 0) { const p = proj([0, 3, 30]); if (p) { iconAt('flag', p[0], p[1], 26, '#fff', '#2E7D32'); tag(p[0], p[1] - 30, M.prog('K4040', t) < 1 ? 'Punch list' : 'Handed over', '#2E7D32', '#fff'); } }
+ }
+
+ // ---- Gantt (P6 style) ----
+ const ROWS = []; (function () { let last = null; D.acts.forEach(a => { if (a.wbs !== last) { ROWS.push({ hdr: 1, wbs: a.wbs, name: a.wbsName }); last = a.wbs; } ROWS.push({ a }); }); })();
+ const RH = 19, HDR = 54;
+ const riskOf = {}; D.risks.forEach(r => r.acts.forEach(c => (riskOf[c] = riskOf[c] || []).push(r.id)));
+ let GX0 = 0, GW = 0;
+ function renderGantt() {
+  const [W, H] = fit(cg); xg.setTransform(DPR, 0, 0, DPR, 0, 0); const t = S.t;
+  xg.fillStyle = '#fff'; xg.fillRect(0, 0, W, H);
+  const LW = Math.min(360, W * 0.3); GX0 = LW + 8; GW = W - GX0 - 70;
+  const X = d => GX0 + d / T_END * GW;
+  // auto-follow: keep the first construction row in progress in view
+  const viewH = H - HDR, total = ROWS.length * RH;
+  if (performance.now() > S.gUser) {
+   let idx = ROWS.findIndex(r => r.a && r.a.type === 'TT_Task' && (r.a.wbs.startsWith('CN') || r.a.wbs.startsWith('CM')) && M.isActive(r.a.code, t));
+   if (idx < 0) idx = ROWS.findIndex(r => r.a && r.a.type === 'TT_Task' && M.isActive(r.a.code, t));
+   if (idx >= 0) { const tgt = Math.max(0, Math.min(total - viewH, idx * RH - viewH * 0.25)); S.gScroll = S.gSnap ? tgt : S.gScroll + (tgt - S.gScroll) * 0.12; }
+   S.gSnap = false;
+  }
+  S.gScroll = Math.max(0, Math.min(Math.max(0, total - viewH), S.gScroll));
+  xg.save(); xg.beginPath(); xg.rect(0, HDR, W, viewH); xg.clip();
+  ROWS.forEach((r, i) => {
+   const y = HDR + i * RH - S.gScroll; if (y < HDR - RH || y > H) return;
+   if (r.hdr) { xg.fillStyle = '#E8EEF3'; xg.fillRect(0, y, W, RH); xg.fillStyle = '#05232E'; xg.font = '600 12px "Segoe UI",Arial'; xg.textAlign = 'left'; xg.textBaseline = 'middle'; xg.fillText(r.wbs + '  ' + r.name, 8, y + RH / 2); return; }
+   const a = r.a, act = M.isActive(a.code, t);
+   if (act) { xg.fillStyle = '#FFF6D6'; xg.fillRect(0, y, W, RH); }
+   xg.fillStyle = tcol(a); xg.fillRect(4, y + 3, 5, RH - 6);
+   xg.font = '600 12px "Segoe UI",Arial'; xg.fillStyle = a.crit ? '#B71C2C' : '#263238'; xg.textAlign = 'left'; xg.textBaseline = 'middle'; xg.fillText(a.code, 14, y + RH / 2);
+   xg.font = '12px "Segoe UI",Arial'; xg.fillStyle = '#263238'; let nm = a.name; const mw = LW - 70; while (xg.measureText(nm).width > mw && nm.length > 4) nm = nm.slice(0, -2); if (nm !== a.name) nm = nm.slice(0, -1) + '…'; xg.fillText(nm, 62, y + RH / 2);
+   if (a.type === 'TT_Task') {
+    const x0 = X(a.s), x1 = X(a.f), xd = Math.max(x0, Math.min(x1, X(t)));
+    xg.fillStyle = a.crit ? '#E53935' : '#43A047'; xg.fillRect(x0, y + 5, x1 - x0, RH - 10);
+    if (xd > x0) { xg.fillStyle = '#1F3C88'; xg.fillRect(x0, y + 5, xd - x0, RH - 10); }
+    if (riskOf[a.code]) { const rx = x1 + 6; riskOf[a.code].forEach((id, k) => { const xx = rx + k * 46; xg.fillStyle = '#E8AB00'; xg.beginPath(); xg.moveTo(xx, y + RH - 4); xg.lineTo(xx + 6, y + 4); xg.lineTo(xx + 12, y + RH - 4); xg.fill(); xg.fillStyle = '#5D4200'; xg.font = '600 11px "Segoe UI",Arial'; xg.fillText(id, xx + 15, y + RH / 2); }); }
+   } else {
+    const xm = X(a.type === 'TT_FinMile' ? a.f : a.s), done = t >= (a.type === 'TT_FinMile' ? a.f : a.s);
+    xg.fillStyle = done ? '#1F3C88' : (a.crit ? '#E53935' : '#43A047'); xg.beginPath(); xg.moveTo(xm, y + 3); xg.lineTo(xm + 6, y + RH / 2); xg.lineTo(xm, y + RH - 3); xg.lineTo(xm - 6, y + RH / 2); xg.fill();
+    xg.fillStyle = '#263238'; xg.font = '11px "Segoe UI",Arial'; xg.fillText(fmt(msDay(a)), xm + 9, y + RH / 2);
+   }
+  });
+  xg.restore();
+  // header: years and months
+  xg.fillStyle = '#F4F7FA'; xg.fillRect(0, 0, W, HDR); xg.strokeStyle = '#CBD5DF'; xg.beginPath(); xg.moveTo(0, HDR - 0.5); xg.lineTo(W, HDR - 0.5); xg.stroke();
+  xg.fillStyle = '#5d6875'; xg.font = '600 12px "Segoe UI",Arial'; xg.textAlign = 'left'; xg.textBaseline = 'middle';
+  xg.fillText('Activity', 14, 28); xg.fillText('P6 early dates, KRN-OFB.xer', 14, 44);
+  for (let y = 2027; y <= 2029; y++) for (let m = 0; m < 12; m++) {
+   const d = (Date.UTC(y, m, 1) - NTP) / 864e5; if (d < -31 || d > T_END) continue; const x = X(Math.max(0, d)), xn = X(Math.min(T_END, (Date.UTC(y, m + 1, 1) - NTP) / 864e5));
+   xg.strokeStyle = m === 0 ? '#9AA6B2' : '#E1E7ED'; xg.beginPath(); xg.moveTo(x, m === 0 ? 18 : 36); xg.lineTo(x, H); xg.stroke();
+   if (xn - x > 18) { xg.fillStyle = '#5d6875'; xg.font = '11px "Segoe UI",Arial'; xg.textAlign = 'center'; xg.fillText(GW > 900 ? MON[m] : MON[m][0], (x + xn) / 2, 45); }
+   if (m === 0 || d < 0) { xg.fillStyle = '#263238'; xg.font = '600 12px "Segoe UI",Arial'; xg.textAlign = 'left'; xg.fillText(String(y), x + 4, 27); }
+  }
+  // legend
+  const lg = [['#43A047', 'Remaining'], ['#E53935', 'Critical'], ['#1F3C88', 'Done (planned)'], ['#E8AB00', 'Sample risk']]; let lx = W - 8; xg.textAlign = 'right'; xg.font = '11px "Segoe UI",Arial';
+  lg.reverse().forEach(l => { xg.fillStyle = '#263238'; xg.fillText(l[1], lx, 11); lx -= xg.measureText(l[1]).width + 4; xg.fillStyle = l[0]; xg.fillRect(lx - 10, 6, 10, 10); lx -= 22; });
+  // data date line
+  const xd = X(t); xg.strokeStyle = '#0079A4'; xg.lineWidth = 2; xg.setLineDash([5, 3]); xg.beginPath(); xg.moveTo(xd, 36); xg.lineTo(xd, H); xg.stroke(); xg.setLineDash([]); xg.lineWidth = 1;
+  tagG(xd, 45, fmt(t));
+  // scroll bar
+  if (total > viewH) { const sh = viewH * viewH / total, sy = HDR + S.gScroll / total * viewH; xg.fillStyle = 'rgba(0,0,0,.18)'; xg.fillRect(W - 6, sy, 4, sh); }
+ }
+ function tagG(x, y, s) { xg.font = '600 12px "Segoe UI",Arial'; const w = xg.measureText(s).width + 10; xg.fillStyle = '#0079A4'; xg.fillRect(x - w / 2, y - 9, w, 18); xg.fillStyle = '#fff'; xg.textAlign = 'center'; xg.fillText(s, x, y + 1); }
+
+ // ---- side panel ----
+ const li = (a, t) => { const p = Math.round(M.prog(a.code, t) * 100); return `<li class="${a.crit ? 'crit' : ''}"><span class="chip" style="background:${tcol(a)}"></span>${svg(icon(a), tcol(a))}<span class="code">${a.code}</span><span class="nm">${a.name}</span><span class="pc">${p}%</span></li>`; };
+ function renderSide() {
+  const t = S.t, key = Math.floor(t * 4); if (key === S.lastUI) return; S.lastUI = key;
+  $('date').textContent = fmt(Math.min(t, T_END - 1));
+  $('dsub').textContent = `${(Math.min(t, T_END) / 30.4375).toFixed(1)} months after NTP · day ${Math.floor(Math.min(t, T_END))} of ${T_END}`;
+  const pc = M.pctComplete(t) * 100; $('pct').textContent = pc.toFixed(1) + '%'; $('pfill').style.width = pc + '%'; $('tel').textContent = `Time elapsed: ${(Math.min(t, T_END) / T_END * 100).toFixed(0)}%.`;
+  const act = D.acts.filter(a => a.type === 'TT_Task' && M.isActive(a.code, t));
+  const cr = act.filter(a => a.crit), ot = act.filter(a => !a.crit);
+  $('critl').innerHTML = cr.length ? cr.map(a => li(a, t)).join('') : '<li class="empty">None</li>';
+  $('actl').innerHTML = ot.length ? ot.map(a => li(a, t)).join('') : '<li class="empty">None</li>';
+  const rk = D.risks.filter(r => r.acts.some(c => M.isActive(c, t)));
+  const rb = $('risk');
+  if (rk.length) { rb.style.display = 'block'; rb.innerHTML = rk.map(r => `<div class="rh">${svg('warn', '#8a6500')}${r.id} · ${r.title} · ${r.score}</div><p>${r.text}</p><p><b>Response:</b> ${r.response}</p><p style="color:#5d6875">Activities hit: ${r.acts.join(', ')}</p>`).join('<hr style="border:0;border-top:1px solid #E8D9A6">'); }
+  else rb.style.display = 'none';
+  $('msl').innerHTML = MS.map(a => { const dd = a.type === 'TT_FinMile' ? a.f : a.s, done = t >= dd; return `<div class="ms ${done ? 'done' : 'todo'}">${svg(done ? 'check' : 'flag', done ? '#2E7D32' : '#9AA3AD')}<span>${a.name}</span><b>${fmt(msDay(a))}</b></div>`; }).join('');
+  // toast for milestones just passed (15 schedule days)
+  const ms = MS.filter(a => { const dd = a.type === 'TT_FinMile' ? a.f : a.s; return t >= dd && t - dd < 15; });
+  const to = $('toast'); if (ms.length) { to.style.display = 'block'; to.innerHTML = ms.map(a => `Milestone: <b>${a.name}</b> · ${fmt(msDay(a))}`).join('<br>'); } else to.style.display = 'none';
+  $('endc').style.display = t >= T_END ? 'block' : 'none';
+  $('slider').value = t;
+ }
+
+ // ---- loop ----
+ let last = performance.now();
+ function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (S.playing) {
+   const t0 = S.t; let t1 = Math.min(T_END, S.t + dt * S.speed * T_END / 180);
+   if (S.stopRisk) for (const r of D.risks) { const c = r.acts[0], s = A[c].s; if (!S.riskSeen[r.id] && t0 < s + 0.5 && t1 >= s + 0.5) { t1 = s + 0.5; S.riskSeen[r.id] = 1; setPlay(false); } }
+   S.t = t1; if (S.t >= T_END) setPlay(false);
+  }
+  if (S.rotate) S.az += dt * 0.12;
+  render3D(); renderGantt(); renderSide();
+  requestAnimationFrame(frame);
+ }
+ function setPlay(p) { S.playing = p; $('play').innerHTML = svg(p ? 'pause' : 'play') + (p ? 'Pause' : 'Play'); if (p) $('cover').style.display = 'none'; }
+ function setT(t) { S.t = Math.max(0, Math.min(T_END, t)); for (const r of D.risks) if (S.t < A[r.acts[0]].s + 0.5) delete S.riskSeen[r.id]; S.lastUI = -1; S.gSnap = true; }
+
+ // ---- controls ----
+ $('b0').innerHTML = svg('home'); $('bprev').innerHTML = svg('prev'); $('bnext').innerHTML = svg('next'); setPlay(false);
+ $('slider').max = T_END;
+ $('play').onclick = () => { if (S.t >= T_END) setT(0); setPlay(!S.playing); };
+ $('start').onclick = () => setPlay(true);
+ $('replay').onclick = () => { setT(0); S.riskSeen = {}; setPlay(true); };
+ $('b0').onclick = () => { setT(0); S.riskSeen = {}; };
+ const msDays = () => MS.map(a => a.type === 'TT_FinMile' ? a.f : a.s);
+ $('bnext').onclick = () => { const n = msDays().find(d => d > S.t + 0.01); setT(n == null ? T_END : n); };
+ $('bprev').onclick = () => { const p = msDays().filter(d => d < S.t - 0.01).pop(); setT(p == null ? 0 : p); };
+ $('speed').onchange = e => S.speed = +e.target.value;
+ $('slider').oninput = e => { setT(+e.target.value); $('cover').style.display = 'none'; };
+ $('optRisk').onchange = e => S.stopRisk = e.target.checked;
+ $('optIn').onchange = e => S.inside = e.target.checked;
+ $('optLab').onchange = e => S.labels = e.target.checked;
+ $('optRot').onchange = e => S.rotate = e.target.checked;
+ let drag = null;
+ c3.onpointerdown = e => { drag = [e.clientX, e.clientY, S.az, S.el]; c3.setPointerCapture(e.pointerId); };
+ c3.onpointermove = e => { if (!drag) return; S.az = drag[2] - (e.clientX - drag[0]) * 0.006; S.el = Math.max(0.08, Math.min(1.35, drag[3] + (e.clientY - drag[1]) * 0.005)); };
+ c3.onpointerup = () => drag = null;
+ c3.onwheel = e => { e.preventDefault(); S.zoom = Math.max(0.35, Math.min(2.2, S.zoom * (e.deltaY > 0 ? 1.08 : 0.93))); };
+ c3.ondblclick = () => { S.az = 0.72; S.el = 0.43; S.zoom = 1; };
+ cg.onwheel = e => { e.preventDefault(); S.gScroll += e.deltaY * 0.6; S.gUser = performance.now() + 8000; };
+ cg.onpointerdown = e => { const r = cg.getBoundingClientRect(), x = e.clientX - r.left; if (x >= GX0) { setT((x - GX0) / GW * T_END); $('cover').style.display = 'none'; } };
+ document.onkeydown = e => {
+  if (e.target.tagName === 'SELECT') return;
+  if (e.code === 'Space') { e.preventDefault(); $('play').click(); }
+  else if (e.code === 'ArrowRight') setT(S.t + 7); else if (e.code === 'ArrowLeft') setT(S.t - 7);
+  else if (e.code === 'Home') { setT(0); S.riskSeen = {}; } else if (e.code === 'End') setT(T_END);
+  else if (e.key === 'x' || e.key === 'X') { $('optIn').click(); } else if (e.key === 'l' || e.key === 'L') { $('optLab').click(); }
+ };
+ window.onresize = () => { DPR = Math.min(2, window.devicePixelRatio || 1); };
+ // legend for the 3D colours
+ $('legend').innerHTML = [['#C3C3C3', 'Structure'], ['#5DADE2', 'Glass facade'], ['#D9C7A7', 'Masonry'], ['#FB8C00', 'MEP ducts'], ['#81C784', 'Finishes'], ['#FDD835', 'Lifts'], ['#E53935', 'Fire protection'], ['#4DD0E1', 'Chillers'], ['#558B2F', 'Gensets'], ['#7E57C2', 'Substation'], ['#8E24AA', 'PLN power'], ['#8BC34A', 'Landscaping']]
+  .map(l => `<span><i style="background:${l[0]}"></i>${l[1]}</span>`).join('');
+ // query string: ?day=300&inside=1&play=1 (used for checks and for links from the deck)
+ const q = new URLSearchParams(location.search);
+ if (q.has('day')) { setT(+q.get('day')); $('cover').style.display = 'none'; }
+ if (q.get('inside') === '1') { S.inside = true; $('optIn').checked = true; }
+ if (q.get('play') === '1') setPlay(true);
+ window.KRN = { S, setT, setPlay, render: () => { render3D(); renderGantt(); S.lastUI = -1; renderSide(); }, fmt };
+ requestAnimationFrame(frame);
+})();
+</script>
+</body></html>

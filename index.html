@@ -23,17 +23,12 @@
 
 <!--
   HOW TO EDIT THIS PAGE
-  1. Download links: every "PLACEHOLDER_URL_..." in an href is a slot for the
-     direct download URL. Search the file for PLACEHOLDER_URL and replace each.
-     Tip: a relative path to a file inside the same repo (for example
-     "day1/files/Day1_Risk_Management.pdf") forces a true download because of
-     the download attribute. The attribute is ignored for links to other sites.
-  2. Unlock a greyed-out row: on the .row remove "is-disabled" and
-     aria-disabled="true", change the status to "is-open" / "Available",
-     and swap the <span class="btn-off"> for the <a class="btn"> that is
-     commented out inside that row.
-  3. Document numbers (RM-D1-01 and so on) and the Type column are labels.
-     Rename them freely.
+  - Replace a file: overwrite it in the repo under the same name and path
+    (for example day1/files/Day1_Risk_Management.pdf). The link needs no change.
+  - Download buttons use the download attribute, so links must point to files
+    in this repo (relative paths). The attribute is ignored for other sites.
+  - Open buttons (3D animation, Risk Form, Risk Sheet) open in a new tab.
+  - Doc numbers (RM-D1-01 and so on) and the Type column are labels. Rename freely.
 -->
 
 <a class="skip" href="#register">Skip to documents</a>
@@ -45,6 +40,8 @@
   <symbol id="i-register" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><path d="M3 9h18M3 14h18M9 9v11"/></symbol>
   <symbol id="i-form" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 13l2 2 4-4"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol>
+  <symbol id="i-anim" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="M10 9l5 3-5 3z"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
 </svg>
 
@@ -63,7 +60,7 @@
     <div class="masthead-text">
       <p class="eyebrow">PT Petrosea Tbk &middot; Two-day training</p>
       <h1>Risk Management Training</h1>
-      <p class="lede">Session decks and workshop documents. Each available file downloads directly.</p>
+      <p class="lede">Slide packs and workshop materials. Files download directly; forms and sheets open in a new tab.</p>
 
       <dl class="titleblock">
         <div><dt>Dates</dt><dd>2&ndash;3 December 2026</dd></div>
@@ -127,108 +124,129 @@
 
   <div id="register">
 
-    <!-- Group 1: training decks -->
+    <!-- Group 1: slide packs -->
     <section class="register-group register" aria-labelledby="g1-h">
       <div class="section-head">
-        <h2 id="g1-h">Training decks</h2>
+        <h2 id="g1-h">Slide packs</h2>
         <span class="meta">2 documents</span>
       </div>
       <div class="col-head" aria-hidden="true">
-        <span>Doc no.</span><span>Title</span><span>Type</span><span>Status</span><span>File</span>
+        <span>Doc no.</span><span>Title</span><span>Type</span><span>Format</span><span>File</span>
       </div>
 
       <div class="row" id="d1-01">
         <span class="doc-no">RM-D1-01</span>
         <div class="doc-title">
-          <h3>Day-1 Risk Management</h3>
-          <p>Session deck, 2 December</p>
+          <h3>Day-1 Slides Pack</h3>
+          <p>Session slides, 2 December</p>
         </div>
-        <span class="doc-type"><svg class="ico" aria-hidden="true"><use href="#i-deck"/></svg>Deck</span>
-        <span class="doc-status is-open"><i class="dot" aria-hidden="true"></i>Available</span>
+        <span class="doc-type"><svg class="ico" aria-hidden="true"><use href="#i-deck"/></svg>Slides</span>
+        <span class="doc-format">PDF &middot; 1.5 MB</span>
         <span class="action">
           <a class="btn" href="day1/files/Day1_Risk_Management.pdf" download>
-            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download<span class="sr-only">: Day-1 Risk Management</span>
+            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download<span class="sr-only">: Day-1 Slides Pack</span>
           </a>
         </span>
       </div>
 
-      <div class="row is-disabled" id="d2-01" aria-disabled="true">
+      <div class="row" id="d2-01">
         <span class="doc-no">RM-D2-01</span>
         <div class="doc-title">
-          <h3>Day-2 Risk Management</h3>
-          <p>Session deck, 3 December</p>
+          <h3>Day-2 Slides Pack</h3>
+          <p>Session slides, 3 December</p>
         </div>
-        <span class="doc-type"><svg class="ico" aria-hidden="true"><use href="#i-deck"/></svg>Deck</span>
-        <span class="doc-status"><i class="dot" aria-hidden="true"></i>Not yet released</span>
+        <span class="doc-type"><svg class="ico" aria-hidden="true"><use href="#i-deck"/></svg>Slides</span>
+        <span class="doc-format">PDF &middot; 762 KB</span>
         <span class="action">
-          <span class="btn-off"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>Not available</span>
-          <!-- WHEN RELEASED, replace the span above with:
-          <a class="btn" href="PLACEHOLDER_URL_DAY2_RISK_MANAGEMENT" download>
-            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download<span class="sr-only">: Day-2 Risk Management</span>
+          <a class="btn" href="day2/files/Day2_Risk_Management.pdf" download>
+            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download<span class="sr-only">: Day-2 Slides Pack</span>
           </a>
-          -->
         </span>
       </div>
     </section>
 
-    <!-- Group 2: workshop documents -->
+    <!-- Group 2: workshop materials -->
     <section class="register-group register" aria-labelledby="g2-h">
       <div class="section-head">
-        <h2 id="g2-h">Workshop documents</h2>
-        <span class="meta">3 documents</span>
+        <h2 id="g2-h">Workshop materials</h2>
+        <span class="meta">5 items</span>
       </div>
       <div class="col-head" aria-hidden="true">
-        <span>Doc no.</span><span>Title</span><span>Type</span><span>Status</span><span>File</span>
+        <span>Doc no.</span><span>Title</span><span>Type</span><span>Format</span><span>File</span>
       </div>
 
       <div class="row" id="ex-01">
+        <span class="doc-no">EX-3D-01</span>
+        <div class="doc-title">
+          <h3>Kirana 3D Animation</h3>
+          <p>Project build-up on the schedule</p>
+        </div>
+        <span class="doc-type"><svg class="ico" aria-hidden="true"><use href="#i-anim"/></svg>Animation</span>
+        <span class="doc-format">Web page &middot; 77 KB</span>
+        <span class="action">
+          <a class="btn" href="workshop/3d/" target="_blank" rel="noopener noreferrer">
+            <svg class="ico" aria-hidden="true"><use href="#i-open"/></svg>Open<span class="sr-only">: Kirana 3D Animation (opens in a new tab)</span>
+          </a>
+        </span>
+      </div>
+
+      <div class="row" id="ex-02">
         <span class="doc-no">EX-SCH-01</span>
         <div class="doc-title">
-          <h3>Project Schedule</h3>
-          <p>Programme for the exercises</p>
+          <h3>Kirana Project Schedule (pdf)</h3>
+          <p>Programme, printable</p>
         </div>
         <span class="doc-type"><svg class="ico" aria-hidden="true"><use href="#i-schedule"/></svg>Schedule</span>
-        <span class="doc-status is-open"><i class="dot" aria-hidden="true"></i>Available</span>
+        <span class="doc-format">PDF &middot; 408 KB</span>
         <span class="action">
-          <a class="btn" href="PLACEHOLDER_URL_PROJECT_SCHEDULE" download>
-            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download<span class="sr-only">: Project Schedule</span>
+          <a class="btn" href="workshop/files/KRN-OFB_Project_Schedule.pdf" download>
+            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download<span class="sr-only">: Kirana Project Schedule (pdf)</span>
           </a>
         </span>
       </div>
 
-      <div class="row is-disabled" id="ex-02" aria-disabled="true">
-        <span class="doc-no">EX-RR-01</span>
+      <div class="row" id="ex-03">
+        <span class="doc-no">EX-SCH-02</span>
         <div class="doc-title">
-          <h3>Risk Registers</h3>
-          <p>Registers for the exercises</p>
+          <h3>Kirana Project Schedule (xer)</h3>
+          <p>Programme, for Primavera P6</p>
         </div>
-        <span class="doc-type"><svg class="ico" aria-hidden="true"><use href="#i-register"/></svg>Register</span>
-        <span class="doc-status"><i class="dot" aria-hidden="true"></i>Not yet released</span>
+        <span class="doc-type"><svg class="ico" aria-hidden="true"><use href="#i-schedule"/></svg>Schedule</span>
+        <span class="doc-format">XER &middot; 31 KB</span>
         <span class="action">
-          <span class="btn-off"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>Not available</span>
-          <!-- WHEN RELEASED, replace the span above with:
-          <a class="btn" href="PLACEHOLDER_URL_RISK_REGISTERS" download>
-            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download<span class="sr-only">: Risk Registers</span>
+          <a class="btn" href="workshop/files/KRN-OFB_Project_Schedule.xer" download>
+            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download<span class="sr-only">: Kirana Project Schedule (xer)</span>
           </a>
-          -->
         </span>
       </div>
 
-      <div class="row is-disabled" id="ex-03" aria-disabled="true">
+      <div class="row" id="ex-04">
         <span class="doc-no">EX-FRM-01</span>
         <div class="doc-title">
           <h3>Risk Form</h3>
-          <p>Form for the exercises</p>
+          <p>Submit risks during the workshop</p>
         </div>
         <span class="doc-type"><svg class="ico" aria-hidden="true"><use href="#i-form"/></svg>Form</span>
-        <span class="doc-status"><i class="dot" aria-hidden="true"></i>Not yet released</span>
+        <span class="doc-format">Web form</span>
         <span class="action">
-          <span class="btn-off"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>Not available</span>
-          <!-- WHEN RELEASED, replace the span above with:
-          <a class="btn" href="PLACEHOLDER_URL_RISK_FORM" download>
-            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download<span class="sr-only">: Risk Form</span>
+          <a class="btn" href="https://script.google.com/macros/s/AKfycbxw-F7uvdP5KLgBKwbJTEz1UZ21pMwmb2S2rjOX63hrmOCi9yxbGdkbjiTdLfZjFGsJpA/exec" target="_blank" rel="noopener noreferrer">
+            <svg class="ico" aria-hidden="true"><use href="#i-open"/></svg>Open<span class="sr-only">: Risk Form (opens in a new tab)</span>
           </a>
-          -->
+        </span>
+      </div>
+
+      <div class="row" id="ex-05">
+        <span class="doc-no">EX-RR-01</span>
+        <div class="doc-title">
+          <h3>Risk Sheet</h3>
+          <p>Shared risk register</p>
+        </div>
+        <span class="doc-type"><svg class="ico" aria-hidden="true"><use href="#i-register"/></svg>Sheet</span>
+        <span class="doc-format">Google Sheet</span>
+        <span class="action">
+          <a class="btn" href="https://docs.google.com/spreadsheets/d/1PBogEHXoiCqb9e_VowcdViZssYwlkc2X1nwuqQQ8iEA/" target="_blank" rel="noopener noreferrer">
+            <svg class="ico" aria-hidden="true"><use href="#i-open"/></svg>Open<span class="sr-only">: Risk Sheet (opens in a new tab)</span>
+          </a>
         </span>
       </div>
     </section>

@@ -375,7 +375,7 @@ a.bar--on:hover { background: var(--accent-hover); }
 .col-head,
 .row {
   display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr) 7.5rem 9.5rem 9rem;
+  grid-template-columns: 6.5rem minmax(0, 1fr) 8rem 10.5rem 8rem;
   gap: 1rem;
   align-items: center;
 }
@@ -427,6 +427,12 @@ a.bar--on:hover { background: var(--accent-hover); }
   gap: .5rem;
   font-family: var(--font-mono);
   font-size: .8125rem;
+}
+
+.doc-format {
+  font-family: var(--font-mono);
+  font-size: .8125rem;
+  color: var(--ink-2);
 }
 
 .doc-status {
@@ -532,6 +538,7 @@ a.bar--on:hover { background: var(--accent-hover); }
     gap: .6rem 1rem;
   }
   .doc-no     { grid-area: no; }
+  .doc-format { grid-area: status; justify-self: end; }
   .doc-status { grid-area: status; justify-self: end; }
   .doc-title  { grid-area: title; }
   .doc-type   { grid-area: type; }
