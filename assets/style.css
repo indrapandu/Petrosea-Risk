@@ -347,22 +347,6 @@ h1 {
   transition: background .15s ease;
 }
 a.bar--on:hover { background: var(--accent-hover); }
-.bar--off {
-  color: var(--ink-2);
-  border: 1px dashed var(--disabled);
-  background-image: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule) 6px 7px);
-}
-.day-status {
-  position: absolute;
-  top: 50%;
-  left: calc(17 / 24 * 100% + .6rem);
-  transform: translateY(-50%);
-  font-family: var(--font-mono);
-  font-size: .75rem;
-  color: var(--ink-2);
-  white-space: nowrap;
-}
-
 .datadate {
   position: absolute;
   top: -.35rem; bottom: -.35rem;
@@ -553,7 +537,7 @@ a.bar--on:hover { background: var(--accent-hover); }
   .doc-type   { grid-area: type; }
   .action     { grid-area: action; }
   .titleblock { grid-template-columns: minmax(0, 1fr); }
-  .bar-time, .day-status { display: none; }
+  .bar-time { display: none; }
 }
 
 @media print {
